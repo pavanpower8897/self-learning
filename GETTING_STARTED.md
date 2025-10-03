@@ -110,6 +110,24 @@ self-learning-agent/
 └── web/                   # Frontend assets
 ```
 
+## Quiz Generation Worker
+
+This worker runs as a cron job to generate daily multiple-choice quizzes for users based on their uploaded content.
+
+1. **Configure environment** (add to your `.env` or export manually):
+   ```bash
+   export CONTENT_TABLE=<Your_Content_DynamoDB_Table>
+   export QUIZ_TABLE=<Your_Quiz_DynamoDB_Table>
+   export USER_IDS=user1,user2,...   # comma-separated user IDs to generate quizzes for
+   ```
+
+2. **Run the worker**:
+   ```bash
+   go run cmd/worker/quiz_generator/main.go
+   ```
+
+The worker uses `robfig/cron` to schedule quiz generation (@daily) and enqueues one upcoming quiz per user.
+
 ### Running Tests
 ```bash
 go test ./...
