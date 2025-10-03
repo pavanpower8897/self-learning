@@ -161,11 +161,77 @@ func (h *Handler) GetContent(c *gin.Context) {
 }
 
 func (h *Handler) UpdateContent(c *gin.Context) {
-	c.JSON(http.StatusOK, gin.H{"message": "Update content - not implemented yet"})
+	contentID := c.Param("id")
+	userID := c.Query("user_id")
+	if userID == "" {
+		userID = "user_123" // Default for testing
+	}
+
+	log.Printf("UpdateContent: Starting update for content %s, user %s", contentID, userID)
+
+	var request struct {
+		Title    string   `json:"title"`
+		Body     string   `json:"body"`
+		Category string   `json:"category"`
+		Tags     []string `json:"tags"`
+	}
+
+	if err := c.ShouldBindJSON(&request); err != nil {
+		log.Printf("UpdateContent: Invalid request data: %v", err)
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Invalid request data",
+		})
+		return
+	}
+
+	log.Printf("UpdateContent: Processing update with title: %s", request.Title)
+
+	content, err := h.contentService.UpdateContent(userID, contentID, request.Title, request.Body, request.Category, request.Tags)
+	if err != nil {
+		log.Printf("UpdateContent: Failed to update content: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Failed to update content",
+		})
+		return
+	}
+
+	if content == nil {
+		log.Printf("UpdateContent: Content not found for ID: %s", contentID)
+		c.JSON(http.StatusNotFound, gin.H{
+			"error": "Content not found",
+		})
+		return
+	}
+
+	log.Printf("UpdateContent: Successfully updated content %s", contentID)
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Content updated successfully",
+		"content": content,
+	})
 }
 
 func (h *Handler) DeleteContent(c *gin.Context) {
-	c.JSON(http.StatusOK, gin.H{"message": "Delete content - not implemented yet"})
+	contentID := c.Param("id")
+	userID := c.Query("user_id")
+	if userID == "" {
+		userID = "user_123" // Default for testing
+	}
+
+	log.Printf("DeleteContent: Starting deletion for content %s, user %s", contentID, userID)
+
+	err := h.contentService.DeleteContent(userID, contentID)
+	if err != nil {
+		log.Printf("DeleteContent: Failed to delete content: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Failed to delete content",
+		})
+		return
+	}
+
+	log.Printf("DeleteContent: Successfully deleted content %s", contentID)
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Content deleted successfully",
+	})
 }
 
 func (h *Handler) SearchContent(c *gin.Context) {

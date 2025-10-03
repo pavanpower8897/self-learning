@@ -21,15 +21,20 @@ type DynamoDBClient struct {
 
 // NewDynamoDBClient creates a new DynamoDB client
 func NewDynamoDBClient(cfg *config.Config) (*DynamoDBClient, error) {
-	// Configure AWS session
+	// Configure AWS session with debug logging
+	fmt.Printf("NewDynamoDBClient: region=%s, endpoint=%s\n", cfg.Database.Region, cfg.Database.DynamoDBEndpoint)
 	awsConfig := &aws.Config{
-		Region:   aws.String(cfg.Database.Region),
-		Endpoint: aws.String(cfg.Database.DynamoDBEndpoint),
+		Region: aws.String(cfg.Database.Region),
+		// Log all HTTP requests and errors for debugging
+		LogLevel: aws.LogLevel(aws.LogDebugWithRequestRetries | aws.LogDebugWithRequestErrors | aws.LogDebugWithHTTPBody),
 	}
 
 	// For local development with DynamoDB Local, use fake credentials
 	if cfg.Database.DynamoDBEndpoint != "" {
+		// Use local endpoint for DynamoDB Local with fake credentials
+		awsConfig.Endpoint = aws.String(cfg.Database.DynamoDBEndpoint)
 		awsConfig.Credentials = credentials.NewStaticCredentials("fake", "fake", "")
+		fmt.Printf("NewDynamoDBClient: using local DynamoDB endpoint %s with static credentials\n", cfg.Database.DynamoDBEndpoint)
 	}
 
 	sess, err := session.NewSession(awsConfig)

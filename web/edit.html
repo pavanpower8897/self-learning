@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Content - AI Learning Agent</title>
+    <link rel="stylesheet" href="styles/edit.css">
+    <link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+    <div id="app" class="app">
+        <!-- Header Component -->
+        <header class="header-component">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="btn btn-ghost" onclick="AppRouter.navigate('/')">
+                        ← Back to Dashboard
+                    </button>
+                </div>
+                <div class="header-center">
+                    <h1 class="header-title">
+                        <span id="edit-mode-indicator">New Content</span>
+                    </h1>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-outline" onclick="ContentEditor.previewContent()">
+                        👁️ Preview
+                    </button>
+                    <button class="btn btn-primary" onclick="ContentEditor.saveContent()">
+                        💾 Save
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Type Selector Component -->
+        <section class="content-type-selector-component">
+            <div class="container">
+                <div class="type-selector">
+                    <label class="type-option">
+                        <input type="radio" name="contentType" value="note" checked>
+                        <div class="type-card">
+                            <div class="type-icon">📝</div>
+                            <h3>Quick Note</h3>
+                            <p>Short thoughts, reminders, or key points</p>
+                        </div>
+                    </label>
+                    <label class="type-option">
+                        <input type="radio" name="contentType" value="article">
+                        <div class="type-card">
+                            <div class="type-icon">📄</div>
+                            <h3>Article/Document</h3>
+                            <p>Long-form content with rich formatting</p>
+                        </div>
+                    </label>
+                    <label class="type-option">
+                        <input type="radio" name="contentType" value="reference">
+                        <div class="type-card">
+                            <div class="type-icon">📚</div>
+                            <h3>Reference Material</h3>
+                            <p>Structured information for study</p>
+                        </div>
+                    </label>
+                    <label class="type-option">
+                        <input type="radio" name="contentType" value="snippet">
+                        <div class="type-card">
+                            <div class="type-icon">💻</div>
+                            <h3>Code/Snippet</h3>
+                            <p>Code examples or technical notes</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Editor Component -->
+        <main class="editor-component">
+            <div class="container">
+                <form id="content-editor-form" class="editor-form">
+                    <!-- Basic Information -->
+                    <div class="form-section">
+                        <h2 class="section-title">Basic Information</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="title" class="form-label">Title *</label>
+                                <input 
+                                    type="text" 
+                                    id="title" 
+                                    name="title" 
+                                    class="form-input" 
+                                    placeholder="Enter content title..."
+                                    required
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="category" class="form-label">Category</label>
+                                <select id="category" name="category" class="form-select">
+                                    <option value="">Select category...</option>
+                                    <option value="personal">Personal Notes</option>
+                                    <option value="learning">Learning Material</option>
+                                    <option value="work">Work Related</option>
+                                    <option value="reference">Reference</option>
+                                    <option value="project">Project Notes</option>
+                                    <option value="research">Research</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Editor -->
+                    <div class="form-section">
+                        <h2 class="section-title">Content</h2>
+                        
+                        <!-- Editor Toolbar -->
+                        <div class="editor-toolbar">
+                            <div class="toolbar-group">
+                                <button type="button" class="toolbar-btn" onclick="EditorActions.formatText('bold')" title="Bold">
+                                    <strong>B</strong>
+                                </button>
+                                <button type="button" class="toolbar-btn" onclick="EditorActions.formatText('italic')" title="Italic">
+                                    <em>I</em>
+                                </button>
+                                <button type="button" class="toolbar-btn" onclick="EditorActions.formatText('underline')" title="Underline">
+                                    <u>U</u>
+                                </button>
+                            </div>
+                            <div class="toolbar-group">
+                                <button type="button" class="toolbar-btn" onclick="EditorActions.insertList('ul')" title="Bullet List">
+                                    • List
+                                </button>
+                                <button type="button" class="toolbar-btn" onclick="EditorActions.insertList('ol')" title="Numbered List">
+                                    1. List
+                                </button>
+                            </div>
+                            <div class="toolbar-group">
+                                <button type="button" class="toolbar-btn" onclick="EditorActions.insertHeading()" title="Heading">
+                                    H
+                                </button>
+                                <button type="button" class="toolbar-btn" onclick="EditorActions.insertLink()" title="Link">
+                                    🔗
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Content Textarea -->
+                        <div class="editor-container">
+                            <textarea 
+                                id="content" 
+                                name="content" 
+                                class="form-textarea editor-textarea"
+                                placeholder="Start writing your content..."
+                                rows="15"
+                            ></textarea>
+                        </div>
+
+                        <!-- Word Count and Reading Time -->
+                        <div class="editor-stats">
+                            <span id="word-count">0 words</span>
+                            <span id="reading-time">0 min read</span>
+                            <span id="character-count">0 characters</span>
+                        </div>
+                    </div>
+
+                    <!-- Tags and Metadata -->
+                    <div class="form-section">
+                        <h2 class="section-title">Tags & Metadata</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="tags" class="form-label">Tags</label>
+                                <input 
+                                    type="text" 
+                                    id="tags" 
+                                    name="tags" 
+                                    class="form-input" 
+                                    placeholder="Enter tags separated by commas..."
+                                >
+                                <small class="form-help">Separate multiple tags with commas (e.g., learning, javascript, notes)</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="priority" class="form-label">Priority</label>
+                                <select id="priority" name="priority" class="form-select">
+                                    <option value="normal">Normal</option>
+                                    <option value="high">High Priority</option>
+                                    <option value="low">Low Priority</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Dynamic Tags Display -->
+                        <div class="tags-container" id="tags-display">
+                            <!-- Tags will be dynamically added here -->
+                        </div>
+                    </div>
+
+                    <!-- Content Type Specific Fields -->
+                    <div id="type-specific-fields" class="form-section">
+                        <!-- Will be populated based on content type -->
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-ghost" onclick="AppRouter.navigate('/')">
+                            Cancel
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="ContentEditor.saveDraft()">
+                            Save as Draft
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Save Content
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Preview Modal Component -->
+    <div id="preview-modal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="preview-title">Content Preview</h2>
+                <button class="modal-close" onclick="ContentEditor.closePreview()">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="preview-content" class="preview-content">
+                    <!-- Preview will be rendered here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="ContentEditor.closePreview()">Close</button>
+                <button class="btn btn-primary" onclick="ContentEditor.saveFromPreview()">Save Content</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts - Modular and React-ready -->
+    <script src="js/utils/constants.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/services/api.js"></script>
+    <script src="js/services/storage.js"></script>
+    <script src="js/components/editor-actions.js"></script>
+    <script src="js/components/content-editor.js"></script>
+    <script src="js/components/app-router.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

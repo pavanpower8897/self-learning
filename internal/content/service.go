@@ -93,6 +93,53 @@ func (s *Service) GetContent(userID, contentID string) (*models.Content, error) 
 	return s.contentRepository.GetByID(userID, contentID)
 }
 
+// UpdateContent updates an existing content item
+func (s *Service) UpdateContent(userID, contentID, title, body, category string, tags []string) (*models.Content, error) {
+	fmt.Printf("Service.UpdateContent: Starting update for content %s, user %s\n", contentID, userID)
+
+	// First get the existing content to preserve some fields
+	existingContent, err := s.contentRepository.GetByID(userID, contentID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get existing content: %w", err)
+	}
+	if existingContent == nil {
+		return nil, nil // Content not found
+	}
+
+	// Process the updated content
+	updatedContent, err := s.ProcessTextContent(userID, title, body, category, tags)
+	if err != nil {
+		return nil, fmt.Errorf("failed to process updated content: %w", err)
+	}
+
+	// Preserve the original ID and creation time
+	updatedContent.ID = contentID
+	updatedContent.CreatedAt = existingContent.CreatedAt
+	updatedContent.UpdatedAt = time.Now()
+
+	// Update the content
+	err = s.contentRepository.Update(updatedContent)
+	if err != nil {
+		return nil, fmt.Errorf("failed to update content in repository: %w", err)
+	}
+
+	fmt.Printf("Service.UpdateContent: Successfully updated content %s\n", contentID)
+	return updatedContent, nil
+}
+
+// DeleteContent deletes a content item
+func (s *Service) DeleteContent(userID, contentID string) error {
+	fmt.Printf("Service.DeleteContent: Starting deletion for content %s, user %s\n", contentID, userID)
+
+	err := s.contentRepository.Delete(userID, contentID)
+	if err != nil {
+		return fmt.Errorf("failed to delete content from repository: %w", err)
+	}
+
+	fmt.Printf("Service.DeleteContent: Successfully deleted content %s\n", contentID)
+	return nil
+}
+
 // ProcessTextContent processes raw text content and prepares it for storage
 func (s *Service) ProcessTextContent(userID, title, body, category string, tags []string) (*models.Content, error) {
 	// Clean and normalize the text

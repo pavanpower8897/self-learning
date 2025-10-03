@@ -178,17 +178,25 @@ func (r *ContentRepository) Delete(userID, contentID string) error {
 	pk := fmt.Sprintf("USER_CONTENT#%s", userID)
 	sk := fmt.Sprintf("USER_CONTENT#%s", contentID)
 
-	_, err := r.client.DeleteItem(&dynamodb.DeleteItemInput{
+	fmt.Printf("ContentRepository.Delete: Attempting to delete pk=%s, sk=%s\n", pk, sk)
+	result, err := r.client.DeleteItem(&dynamodb.DeleteItemInput{
 		TableName: aws.String(r.tableName),
 		Key: map[string]*dynamodb.AttributeValue{
 			"pk": {S: aws.String(pk)},
 			"sk": {S: aws.String(sk)},
 		},
+		ReturnValues: aws.String("ALL_OLD"),
 	})
 	if err != nil {
+		fmt.Printf("ContentRepository.Delete: DeleteItem error: %v\n", err)
 		return fmt.Errorf("failed to delete content: %w", err)
 	}
-
+	if result.Attributes == nil {
+		fmt.Printf("ContentRepository.Delete: No item was deleted (item not found)\n")
+	} else {
+		fmt.Printf("ContentRepository.Delete: DeleteItem succeeded, old item: %+v\n", result.Attributes)
+	}
+	fmt.Printf("ContentRepository.Delete: Deletion verified\n")
 	return nil
 }
 

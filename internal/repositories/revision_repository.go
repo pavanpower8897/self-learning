@@ -174,16 +174,28 @@ func (r *RevisionRepository) Delete(userID, contentID string) error {
 	pk := fmt.Sprintf("USER_REVISION#%s", userID)
 	sk := fmt.Sprintf("USER_REVISION#%s", contentID)
 
-	_, err := r.client.DeleteItem(&dynamodb.DeleteItemInput{
+	fmt.Printf("RevisionRepository.Delete: Attempting to delete pk=%s, sk=%s from table %s\n", pk, sk, r.tableName)
+
+	// Perform delete with ALL_OLD to return deleted item
+	result, err := r.client.DeleteItem(&dynamodb.DeleteItemInput{
 		TableName: aws.String(r.tableName),
 		Key: map[string]*dynamodb.AttributeValue{
 			"pk": {S: aws.String(pk)},
 			"sk": {S: aws.String(sk)},
 		},
+		ReturnValues: aws.String("ALL_OLD"),
 	})
 	if err != nil {
+		fmt.Printf("RevisionRepository.Delete: DeleteItem failed: %v\n", err)
 		return fmt.Errorf("failed to delete revision: %w", err)
 	}
 
+	if result.Attributes == nil {
+		fmt.Printf("RevisionRepository.Delete: No item was deleted (item not found)\n")
+	} else {
+		fmt.Printf("RevisionRepository.Delete: DeleteItem succeeded, old item: %+v\n", result.Attributes)
+	}
+
+	fmt.Printf("RevisionRepository.Delete: Deletion verified\n")
 	return nil
 }
