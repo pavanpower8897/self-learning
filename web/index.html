@@ -262,6 +262,141 @@
         .tab-content.active {
             display: block;
         }
+
+        /* Content Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 15px 15px 0 0;
+            position: relative;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.8em;
+            padding-right: 40px;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transition: background 0.3s ease;
+        }
+
+        .close:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .modal-body {
+            padding: 30px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .content-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .content-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .content-tags {
+            margin-top: 20px;
+        }
+
+        .content-tags .tag {
+            background: #667eea;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .content-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .content-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15) !important;
+        }
+
+        .content-actions button:hover {
+            opacity: 0.8;
+            transform: translateY(-1px);
+        }
+
+        .edit-btn:hover {
+            background: #45a049 !important;
+        }
+
+        .delete-btn:hover {
+            background: #da190b !important;
+        }
     </style>
 </head>
 <body>
@@ -543,7 +678,7 @@
             }
             
             contentList.innerHTML = contents.map(content => `
-                <div class="content-item" style="background: white; border-radius: 10px; padding: 20px; margin-bottom: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <div class="content-item" onclick="viewContent('${content.id}')" data-content-id="${content.id}" style="background: white; border-radius: 10px; padding: 20px; margin-bottom: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
                         <h4 style="color: #667eea; margin: 0; font-size: 1.1em;">${content.title}</h4>
                         <span style="background: #f0f0f0; padding: 4px 8px; border-radius: 20px; font-size: 0.8em; color: #666;">
@@ -559,11 +694,19 @@
                             <span style="margin-left: 15px;">⏱️ ${content.estimated_read_time || 1} min read</span>
                             <span style="margin-left: 15px;">📅 ${new Date(content.created_at).toLocaleDateString()}</span>
                         </div>
-                        <div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
                             ${content.tags && content.tags.length > 0 ? content.tags.map(tag => 
-                                `<span style="background: #667eea; color: white; padding: 2px 8px; border-radius: 15px; font-size: 0.7em; margin-left: 5px;">${tag}</span>`
+                                `<span style="background: #667eea; color: white; padding: 2px 8px; border-radius: 15px; font-size: 0.7em;">${tag}</span>`
                             ).join('') : ''}
                         </div>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+                        <button onclick="event.stopPropagation(); editContent('${content.id}')" style="background: #4CAF50; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.8em; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: background 0.3s ease;">
+                            ✏️ Edit
+                        </button>
+                        <button onclick="event.stopPropagation(); deleteContent('${content.id}', '${content.title}')" style="background: #f44336; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.8em; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: background 0.3s ease;">
+                            🗑️ Delete
+                        </button>
                     </div>
                 </div>
             `).join('');
@@ -640,6 +783,92 @@
                 reader.readAsText(file);
             }
         }
+
+        // Content viewing modal functions
+        async function viewContent(contentId) {
+            try {
+                const response = await fetch(`/api/v1/content/${contentId}?user_id=user_123`);
+                if (response.ok) {
+                    const data = await response.json();
+                    displayContentModal(data.content);
+                } else {
+                    alert('Error loading content details');
+                }
+            } catch (error) {
+                console.error('Error fetching content:', error);
+                alert('Error loading content details');
+            }
+        }
+
+        function displayContentModal(content) {
+            // Set modal content
+            document.getElementById('modalTitle').textContent = content.title;
+            document.getElementById('modalWordCount').textContent = `${content.word_count || 0} words`;
+            document.getElementById('modalReadTime').textContent = `${content.estimated_read_time || 1} min read`;
+            document.getElementById('modalCategory').textContent = content.category || 'General';
+            document.getElementById('modalDate').textContent = new Date(content.created_at).toLocaleDateString();
+            document.getElementById('modalBody').textContent = content.body;
+
+            // Display tags
+            const tagsContainer = document.getElementById('modalTags');
+            if (content.tags && content.tags.length > 0) {
+                tagsContainer.innerHTML = content.tags.map(tag => 
+                    `<span class="tag">${tag}</span>`
+                ).join('');
+            } else {
+                tagsContainer.innerHTML = '';
+            }
+
+            // Show modal
+            document.getElementById('contentModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('contentModal').style.display = 'none';
+        }
+
+        // Modal event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('contentModal');
+            const closeBtn = document.querySelector('.close');
+
+            // Close modal when clicking the X
+            closeBtn.onclick = closeModal;
+
+            // Close modal when clicking outside of it
+            window.onclick = function(event) {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            };
+
+            // Close modal on Escape key
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && modal.style.display === 'block') {
+                    closeModal();
+                }
+            });
+        });
     </script>
+
+    <!-- Content View Modal -->
+    <div id="contentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Content Title</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="content-meta">
+                    <span>📝 <span id="modalWordCount">0 words</span></span>
+                    <span>⏱️ <span id="modalReadTime">0 min read</span></span>
+                    <span>📁 <span id="modalCategory">Category</span></span>
+                    <span>📅 <span id="modalDate">Date</span></span>
+                </div>
+                <div id="modalBody" style="white-space: pre-wrap; font-size: 1.1em; line-height: 1.8;"></div>
+                <div class="content-tags" id="modalTags"></div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
