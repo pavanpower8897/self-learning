@@ -1,0 +1,57 @@
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /health                   --> main.setupMiddleware.func3 (6 handlers)
+[GIN-debug] GET    /static/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (6 handlers)
+[GIN-debug] HEAD   /static/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (6 handlers)
+[GIN-debug] GET    /                         --> self-learning-agent/internal/api.SetupRoutes.(*RouterGroup).StaticFile.func1 (6 handlers)
+[GIN-debug] HEAD   /                         --> self-learning-agent/internal/api.SetupRoutes.(*RouterGroup).StaticFile.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/content           --> self-learning-agent/internal/api.(*Handler).ListContent-fm (6 handlers)
+[GIN-debug] POST   /api/v1/content           --> self-learning-agent/internal/api.(*Handler).CreateContent-fm (6 handlers)
+[GIN-debug] GET    /api/v1/content/:id       --> self-learning-agent/internal/api.(*Handler).GetContent-fm (6 handlers)
+[GIN-debug] PUT    /api/v1/content/:id       --> self-learning-agent/internal/api.(*Handler).UpdateContent-fm (6 handlers)
+[GIN-debug] DELETE /api/v1/content/:id       --> self-learning-agent/internal/api.(*Handler).DeleteContent-fm (6 handlers)
+[GIN-debug] POST   /api/v1/content/search    --> self-learning-agent/internal/api.(*Handler).SearchContent-fm (6 handlers)
+[GIN-debug] GET    /api/v1/revisions/due     --> self-learning-agent/internal/api.(*Handler).GetDueRevisions-fm (6 handlers)
+[GIN-debug] POST   /api/v1/revisions/:id/complete --> self-learning-agent/internal/api.(*Handler).CompleteRevision-fm (6 handlers)
+[GIN-debug] GET    /api/v1/revisions/schedule --> self-learning-agent/internal/api.(*Handler).GetRevisionSchedule-fm (6 handlers)
+[GIN-debug] GET    /api/v1/recall/quiz/:content_id --> self-learning-agent/internal/api.(*Handler).GenerateQuiz-fm (6 handlers)
+[GIN-debug] POST   /api/v1/recall/quiz/submit --> self-learning-agent/internal/api.(*Handler).SubmitQuiz-fm (6 handlers)
+[GIN-debug] GET    /api/v1/recall/flashcards/:content_id --> self-learning-agent/internal/api.(*Handler).GetFlashcards-fm (6 handlers)
+[GIN-debug] GET    /api/v1/analytics/progress --> self-learning-agent/internal/api.(*Handler).GetProgress-fm (6 handlers)
+[GIN-debug] GET    /api/v1/analytics/retention --> self-learning-agent/internal/api.(*Handler).GetRetentionMetrics-fm (6 handlers)
+[GIN-debug] GET    /api/v1/analytics/insights --> self-learning-agent/internal/api.(*Handler).GetLearningInsights-fm (6 handlers)
+2025/10/03 13:30:58 Starting server on localhost:8080
+2025/10/03 13:31:06 CreateContent: Starting content creation request
+2025/10/03 13:31:06 CreateContent: Creating content for user user_123, title: Debug Test with Logs
+Service.CreateContent: Starting for user user_123, title: Debug Test with Logs
+Service.CreateContent: Content processed, ID: d93992ec-8811-42f5-912e-9d2b83790725
+ContentRepository.Create: Starting for content ID d93992ec-8811-42f5-912e-9d2b83790725, UserID: user_123
+ContentRepository.Create: Keys set - PK: USER_CONTENT#user_123, SK: USER_CONTENT#d93992ec-8811-42f5-912e-9d2b83790725
+ContentRepository.Create: Content marshalled, putting to table: learning_agent_data
+ContentRepository.Create: Successfully saved content to DynamoDB
+Service.CreateContent: Content saved to repository
+127.0.0.1 - [Fri, 03 Oct 2025 13:31:06 IST] "POST /api/v1/content HTTP/1.1 201 51.995792ms "curl/8.9.1" "
+[GIN] 2025/10/03 - 13:31:06 | 201 |    52.02225ms |       127.0.0.1 | POST     "/api/v1/content"
+127.0.0.1 - [Fri, 03 Oct 2025 13:31:17 IST] "GET /api/v1/content?user_id=user_123 HTTP/1.1 200 105.221708ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" "
+[GIN] 2025/10/03 - 13:31:17 | 200 |  109.272292ms |       127.0.0.1 | GET      "/api/v1/content?user_id=user_123"
+127.0.0.1 - [Fri, 03 Oct 2025 13:31:17 IST] "GET /api/v1/content?user_id=user_123 HTTP/1.1 200 4.468333ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" "
+[GIN] 2025/10/03 - 13:31:17 | 200 |    4.527125ms |       127.0.0.1 | GET      "/api/v1/content?user_id=user_123"
+2025/10/03 13:31:25 CreateContent: Starting content creation request
+2025/10/03 13:31:25 CreateContent: Creating content for user user_123, title: AI
+Service.CreateContent: Starting for user user_123, title: AI
+Service.CreateContent: Content processed, ID: 8a429986-e4ea-4699-8b3b-e83909420087
+ContentRepository.Create: Starting for content ID 8a429986-e4ea-4699-8b3b-e83909420087, UserID: user_123
+ContentRepository.Create: Keys set - PK: USER_CONTENT#user_123, SK: USER_CONTENT#8a429986-e4ea-4699-8b3b-e83909420087
+ContentRepository.Create: Content marshalled, putting to table: learning_agent_data
+ContentRepository.Create: Successfully saved content to DynamoDB
+Service.CreateContent: Content saved to repository
+127.0.0.1 - [Fri, 03 Oct 2025 13:31:25 IST] "POST /api/v1/content HTTP/1.1 201 29.1835ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" "
+[GIN] 2025/10/03 - 13:31:25 | 201 |   29.332625ms |       127.0.0.1 | POST     "/api/v1/content"
+127.0.0.1 - [Fri, 03 Oct 2025 13:31:27 IST] "GET /api/v1/content?user_id=user_123 HTTP/1.1 200 16.33425ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" "
+[GIN] 2025/10/03 - 13:31:27 | 200 |    16.48125ms |       127.0.0.1 | GET      "/api/v1/content?user_id=user_123"
+127.0.0.1 - [Fri, 03 Oct 2025 13:31:27 IST] "GET /api/v1/content?user_id=user_123 HTTP/1.1 200 11.778625ms "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" "
+[GIN] 2025/10/03 - 13:31:27 | 200 |   11.950708ms |       127.0.0.1 | GET      "/api/v1/content?user_id=user_123"
