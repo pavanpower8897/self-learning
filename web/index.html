@@ -634,6 +634,183 @@
                 justify-content: center;
             }
         }
+
+        /* Revision System Styles */
+        .revision-container {
+            padding: 20px;
+        }
+
+        .revision-section {
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            background: #fafafa;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-header h4 {
+            margin: 0;
+            color: #333;
+        }
+
+        .revision-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .revision-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .revision-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .revision-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .revision-title {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+
+        .revision-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .revision-status.due {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .revision-status.overdue {
+            background: #dc3545;
+            color: white;
+        }
+
+        .revision-status.pending {
+            background: #ffc107;
+            color: black;
+        }
+
+        .revision-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-excellent {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .btn-excellent:hover {
+            transform: translateY(-2px);
+        }
+
+        .review-content {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+            min-height: 200px;
+        }
+
+        .review-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .review-controls .btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px 8px;
+            font-size: 14px;
+        }
+
+        .schedule-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .schedule-item {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .schedule-date {
+            font-weight: bold;
+            color: #2c3e50;
+            min-width: 120px;
+        }
+
+        .schedule-content {
+            flex: 1;
+            margin-left: 15px;
+        }
+
+        .no-revisions {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+            background: white;
+            border-radius: 8px;
+            border: 2px dashed #ddd;
+        }
+
+        @media (max-width: 768px) {
+            .quick-actions {
+                flex-direction: column;
+            }
+
+            .review-controls {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .review-controls .btn {
+                min-width: unset;
+            }
+        }
     </style>
 </head>
 <body>
@@ -714,6 +891,7 @@
             <div class="tabs">
                 <div class="tab active" onclick="showTab('upload', event)">Upload Content</div>
                 <div class="tab" onclick="showTab('library', event)">Content Library</div>
+                <div class="tab" onclick="showTab('revision', event)">🔄 Review & Practice</div>
                 <div class="tab" onclick="showTab('activity', event)">Recent Activity</div>
             </div>
             
@@ -767,6 +945,72 @@
                         <p style="text-align: center; color: #666; padding: 40px;">
                             No content added yet. Upload your first learning material!
                         </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="revision-tab" class="tab-content">
+                <div class="revision-container">
+                    <h3>🔄 Review & Practice</h3>
+                    
+                    <!-- Due Items Section -->
+                    <div class="revision-section">
+                        <div class="section-header">
+                            <h4>📅 Due for Review</h4>
+                            <button class="btn btn-primary" onclick="refreshRevisions()">🔄 Refresh</button>
+                        </div>
+                        <div id="dueRevisions" class="revision-list">
+                            <p style="text-align: center; color: #666; padding: 40px;">
+                                Loading due revisions...
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="revision-section">
+                        <div class="section-header">
+                            <h4>⚡ Quick Actions</h4>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="btn btn-success" onclick="startQuickReview()">
+                                🚀 Start Quick Review
+                            </button>
+                            <button class="btn btn-secondary" onclick="viewSchedule()">
+                                📊 View Schedule
+                            </button>
+                            <button class="btn btn-info" onclick="showRevisionStats()">
+                                📈 Progress Stats
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Revision Schedule -->
+                    <div class="revision-section" id="scheduleSection" style="display: none;">
+                        <div class="section-header">
+                            <h4>📋 Revision Schedule</h4>
+                            <button class="btn btn-secondary" onclick="hideSchedule()">✖ Close</button>
+                        </div>
+                        <div id="revisionSchedule" class="schedule-list">
+                            <p>Loading schedule...</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Review Interface -->
+                    <div class="revision-section" id="reviewInterface" style="display: none;">
+                        <div class="section-header">
+                            <h4>📖 Review Session</h4>
+                            <button class="btn btn-secondary" onclick="endReviewSession()">✖ End Session</button>
+                        </div>
+                        <div id="currentReviewItem" class="review-content">
+                            <!-- Review content will be loaded here -->
+                        </div>
+                        <div class="review-controls">
+                            <button class="btn btn-danger" onclick="markQuality(0)">😰 Again</button>
+                            <button class="btn btn-warning" onclick="markQuality(2)">🤔 Hard</button>
+                            <button class="btn btn-primary" onclick="markQuality(3)">👍 Good</button>
+                            <button class="btn btn-success" onclick="markQuality(4)">😊 Easy</button>
+                            <button class="btn btn-excellent" onclick="markQuality(5)">🎯 Perfect</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -951,6 +1195,13 @@
                     targetTab.classList.add('active');
                 }
             }
+
+            // Load tab-specific data
+            if (tabName === 'revision') {
+                loadDueRevisions();
+            } else if (tabName === 'library') {
+                loadContentLibrary();
+            }
         }
         
         // File handling
@@ -1004,7 +1255,9 @@
         
         // Quick action functions
         function startRevision() {
-            alert('Revision feature coming soon! This will show you items due for review.');
+            showTab('revision');
+            document.querySelector('.tab[onclick*="revision"]').classList.add('active');
+            loadDueRevisions();
         }
         
         function takeQuiz() {
@@ -1019,7 +1272,344 @@
         function viewAnalytics() {
             alert('Analytics feature coming soon! This will show detailed learning insights.');
         }
-        
+
+        // ===== REVISION SYSTEM FUNCTIONS =====
+
+        // Global variables for revision system
+        let currentReviewSession = null;
+        let reviewQueue = [];
+        let currentReviewIndex = 0;
+
+        // Load due revisions
+        async function loadDueRevisions() {
+            const container = document.getElementById('dueRevisions');
+            container.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">Loading due revisions...</p>';
+            
+            try {
+                const response = await fetch('/api/v1/revisions/due?user_id=user_123&limit=10');
+                const data = await response.json();
+                
+                displayDueRevisions(data.revisions || []);
+            } catch (error) {
+                console.error('Error loading due revisions:', error);
+                container.innerHTML = '<div class="no-revisions">❌ Error loading revisions. Please try again.</div>';
+            }
+        }
+
+        // Display due revisions
+        function displayDueRevisions(revisions) {
+            const container = document.getElementById('dueRevisions');
+            
+            if (!revisions || revisions.length === 0) {
+                container.innerHTML = `
+                    <div class="no-revisions">
+                        🎉 Great job! No items due for review right now.
+                        <br><br>
+                        <button class="btn btn-primary" onclick="viewSchedule()">View Upcoming Reviews</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            const html = revisions.map(revision => `
+                <div class="revision-item" data-content-id="${revision.content_id}">
+                    <div class="revision-item-header">
+                        <div class="revision-title">${revision.content?.title || 'Untitled Content'}</div>
+                        <div class="revision-status ${getRevisionStatusClass(revision)}">
+                            ${getRevisionStatusText(revision)}
+                        </div>
+                    </div>
+                    <div class="revision-meta">
+                        <span>📅 Due: ${formatDate(revision.next_review)}</span>
+                        <span>🔄 Reviews: ${revision.repetition_count}</span>
+                        <span>📊 Ease: ${revision.ease_factor.toFixed(1)}</span>
+                        <span>⭐ Difficulty: ${revision.difficulty}/5</span>
+                    </div>
+                    <div class="revision-actions" style="margin-top: 15px;">
+                        <button class="btn btn-primary" onclick="startSingleReview('${revision.content_id}')">
+                            📖 Review Now
+                        </button>
+                        <button class="btn btn-secondary" onclick="viewContentPreview('${revision.content_id}')">
+                            👀 Preview
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = html;
+        }
+
+        // Helper functions for revision display
+        function getRevisionStatusClass(revision) {
+            const now = new Date();
+            const dueDate = new Date(revision.next_review);
+            const daysDiff = (now - dueDate) / (1000 * 60 * 60 * 24);
+            
+            if (daysDiff > 1) return 'overdue';
+            if (daysDiff > 0) return 'due';
+            return 'pending';
+        }
+
+        function getRevisionStatusText(revision) {
+            const now = new Date();
+            const dueDate = new Date(revision.next_review);
+            const daysDiff = Math.floor((now - dueDate) / (1000 * 60 * 60 * 24));
+            
+            if (daysDiff > 1) return `${daysDiff} days overdue`;
+            if (daysDiff > 0) return 'Due today';
+            if (daysDiff === 0) return 'Due today';
+            return 'Upcoming';
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffDays = Math.ceil((date - now) / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 0) return 'Today';
+            if (diffDays === 1) return 'Tomorrow';
+            if (diffDays === -1) return 'Yesterday';
+            if (diffDays < -1) return `${Math.abs(diffDays)} days ago`;
+            if (diffDays > 1) return `In ${diffDays} days`;
+            
+            return date.toLocaleDateString();
+        }
+
+        // Start review for a single item
+        async function startSingleReview(contentId) {
+            try {
+                const response = await fetch('/api/v1/content/user_123/' + contentId);
+                const content = await response.json();
+                
+                currentReviewSession = {
+                    contentId: contentId,
+                    content: content,
+                    startTime: new Date()
+                };
+                
+                showReviewInterface(content);
+            } catch (error) {
+                console.error('Error starting review:', error);
+                alert('Error starting review. Please try again.');
+            }
+        }
+
+        // Show the review interface
+        function showReviewInterface(content) {
+            const reviewInterface = document.getElementById('reviewInterface');
+            const currentReviewItem = document.getElementById('currentReviewItem');
+            
+            currentReviewItem.innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <h4>${content.title}</h4>
+                    <div style="color: #666; margin-bottom: 15px;">
+                        📝 ${content.content_type} • 📊 ${content.word_count} words • ⏱️ ${content.estimated_read_time} min read
+                    </div>
+                </div>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; max-height: 300px; overflow-y: auto;">
+                    ${content.body.replace(/\n/g, '<br>')}
+                </div>
+                <div style="margin-top: 20px; text-align: center; color: #666;">
+                    <p>📖 Review the content above, then rate how well you remember it:</p>
+                </div>
+            `;
+            
+            reviewInterface.style.display = 'block';
+            reviewInterface.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Mark quality and complete review
+        async function markQuality(quality) {
+            if (!currentReviewSession) {
+                alert('No active review session');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/v1/revisions/${currentReviewSession.contentId}/complete`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_id: 'user_123',
+                        quality: quality
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showReviewResult(result, quality);
+                } else {
+                    throw new Error(result.error || 'Failed to complete review');
+                }
+            } catch (error) {
+                console.error('Error completing review:', error);
+                alert('Error completing review: ' + error.message);
+            }
+        }
+
+        // Show review result
+        function showReviewResult(result, quality) {
+            const qualityTexts = {
+                0: '😰 Again - Don\'t worry, practice makes perfect!',
+                1: '❌ Incorrect - Keep studying, you\'ll get it!',
+                2: '🤔 Hard - You\'re making progress!',
+                3: '👍 Good - Nice work!',
+                4: '😊 Easy - Excellent recall!',
+                5: '🎯 Perfect - Outstanding!'
+            };
+            
+            const nextReviewDate = new Date(result.next_review);
+            const daysUntilNext = Math.ceil((nextReviewDate - new Date()) / (1000 * 60 * 60 * 24));
+            
+            alert(`${qualityTexts[quality]}
+            
+📊 Review completed successfully!
+🔄 Next review: ${formatDate(result.next_review)} (in ${daysUntilNext} days)
+📈 Ease factor: ${result.ease_factor.toFixed(2)}
+🎯 Total reviews: ${result.repetitions}`);
+            
+            endReviewSession();
+            refreshRevisions();
+        }
+
+        // End review session
+        function endReviewSession() {
+            currentReviewSession = null;
+            document.getElementById('reviewInterface').style.display = 'none';
+        }
+
+        // Refresh revisions
+        function refreshRevisions() {
+            loadDueRevisions();
+        }
+
+        // Start quick review (multiple items)
+        async function startQuickReview() {
+            try {
+                const response = await fetch('/api/v1/revisions/due?user_id=user_123&limit=5');
+                const data = await response.json();
+                
+                if (!data.revisions || data.revisions.length === 0) {
+                    alert('🎉 No items due for review! Check back later.');
+                    return;
+                }
+                
+                reviewQueue = data.revisions;
+                currentReviewIndex = 0;
+                await startNextInQueue();
+            } catch (error) {
+                console.error('Error starting quick review:', error);
+                alert('Error starting quick review. Please try again.');
+            }
+        }
+
+        // Start next item in queue
+        async function startNextInQueue() {
+            if (currentReviewIndex >= reviewQueue.length) {
+                alert(`🎉 Review session complete! You reviewed ${reviewQueue.length} items.`);
+                reviewQueue = [];
+                currentReviewIndex = 0;
+                refreshRevisions();
+                return;
+            }
+            
+            const revision = reviewQueue[currentReviewIndex];
+            await startSingleReview(revision.content_id);
+        }
+
+        // Override markQuality for queue mode
+        const originalMarkQuality = markQuality;
+        markQuality = async function(quality) {
+            await originalMarkQuality(quality);
+            
+            if (reviewQueue.length > 0) {
+                currentReviewIndex++;
+                setTimeout(() => startNextInQueue(), 1000);
+            }
+        }
+
+        // View revision schedule
+        async function viewSchedule() {
+            const scheduleSection = document.getElementById('scheduleSection');
+            const scheduleContainer = document.getElementById('revisionSchedule');
+            
+            scheduleContainer.innerHTML = '<p>Loading schedule...</p>';
+            scheduleSection.style.display = 'block';
+            scheduleSection.scrollIntoView({ behavior: 'smooth' });
+            
+            try {
+                const response = await fetch('/api/v1/revisions/schedule?user_id=user_123');
+                const data = await response.json();
+                
+                displaySchedule(data.schedule || []);
+            } catch (error) {
+                console.error('Error loading schedule:', error);
+                scheduleContainer.innerHTML = '<div class="no-revisions">❌ Error loading schedule.</div>';
+            }
+        }
+
+        // Display revision schedule
+        function displaySchedule(schedule) {
+            const container = document.getElementById('revisionSchedule');
+            
+            if (!schedule || schedule.length === 0) {
+                container.innerHTML = '<div class="no-revisions">📅 No items scheduled for review.</div>';
+                return;
+            }
+            
+            // Sort by next review date
+            schedule.sort((a, b) => new Date(a.next_review) - new Date(b.next_review));
+            
+            const html = schedule.map(item => `
+                <div class="schedule-item">
+                    <div class="schedule-date">${formatDate(item.next_review)}</div>
+                    <div class="schedule-content">
+                        <div style="font-weight: bold;">${item.content_title}</div>
+                        <div style="font-size: 12px; color: #666;">
+                            Difficulty: ${item.difficulty}/5 • Reviews: ${item.repetition_count} • Ease: ${item.ease_factor.toFixed(1)}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = html;
+        }
+
+        // Hide schedule
+        function hideSchedule() {
+            document.getElementById('scheduleSection').style.display = 'none';
+        }
+
+        // Show revision statistics
+        function showRevisionStats() {
+            // This could be expanded to show detailed statistics
+            alert('📊 Revision Statistics\n\nThis feature will show detailed learning analytics including:\n• Review streak\n• Accuracy rates\n• Time spent studying\n• Progress trends\n\nComing soon!');
+        }
+
+        // View content preview
+        async function viewContentPreview(contentId) {
+            try {
+                const response = await fetch('/api/v1/content/user_123/' + contentId);
+                const content = await response.json();
+                
+                const preview = content.body.length > 300 
+                    ? content.body.substring(0, 300) + '...'
+                    : content.body;
+                
+                alert(`📖 ${content.title}
+
+${preview}
+
+📊 Stats: ${content.word_count} words • ${content.estimated_read_time} min read`);
+            } catch (error) {
+                console.error('Error loading content preview:', error);
+                alert('Error loading content preview.');
+            }
+        }
+
         // Load dashboard data
         async function loadDashboardData() {
             try {
@@ -1069,7 +1659,7 @@
                             ${content.category || 'General'}
                         </span>
                     </div>
-                    <p style="color: #555; margin: 10px 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                    <p style="color: #555; margin: 10px 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap;">
                         ${content.body.substring(0, 150)}${content.body.length > 150 ? '...' : ''}
                     </p>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">

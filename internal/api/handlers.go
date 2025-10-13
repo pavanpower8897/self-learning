@@ -6,25 +6,29 @@ import (
 	"net/http"
 	"self-learning-agent/internal/content"
 	"self-learning-agent/internal/quiz"
+	"self-learning-agent/internal/revision"
 	"self-learning-agent/pkg/config"
 	"self-learning-agent/pkg/models"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 )
 
 // Handler holds dependencies for API handlers
 type Handler struct {
-	config         *config.Config
-	contentService *content.Service
-	quizService    *quiz.Service
+	config          *config.Config
+	contentService  *content.Service
+	quizService     *quiz.Service
+	revisionService *revision.Service
 }
 
 // NewHandler creates a new API handler instance
-func NewHandler(cfg *config.Config, contentService *content.Service, quizService *quiz.Service) *Handler {
+func NewHandler(cfg *config.Config, contentService *content.Service, quizService *quiz.Service, revisionService *revision.Service) *Handler {
 	return &Handler{
-		config:         cfg,
-		contentService: contentService,
-		quizService:    quizService,
+		config:          cfg,
+		contentService:  contentService,
+		quizService:     quizService,
+		revisionService: revisionService,
 	}
 }
 
@@ -254,15 +258,153 @@ func (h *Handler) SearchContent(c *gin.Context) {
 
 // Revision handlers
 func (h *Handler) GetDueRevisions(c *gin.Context) {
-	c.JSON(http.StatusOK, gin.H{"message": "Get due revisions - not implemented yet"})
+	userID := c.Query("user_id")
+	if userID == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "user_id is required"})
+		return
+	}
+
+	// Parse limit parameter (optional)
+	limit := 10 // default
+	if limitStr := c.Query("limit"); limitStr != "" {
+		if parsedLimit, err := strconv.Atoi(limitStr); err == nil && parsedLimit > 0 {
+			limit = parsedLimit
+		}
+	}
+
+	dueItems, err := h.revisionService.GetDueItems(userID, limit)
+	if err != nil {
+		log.Printf("GetDueRevisions: Error getting due items: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to get due revisions"})
+		return
+	}
+
+	// Enrich the response with content data
+	type RevisionWithContent struct {
+		*models.RevisionItem
+		Content *models.Content `json:"content"`
+	}
+
+	var response []RevisionWithContent
+	for _, item := range dueItems {
+		content, err := h.revisionService.GetContentForRevision(userID, item.ContentID)
+		if err != nil {
+			log.Printf("GetDueRevisions: Error getting content for %s: %v", item.ContentID, err)
+			// Include revision without content if content fetch fails
+			response = append(response, RevisionWithContent{
+				RevisionItem: item,
+				Content:      nil,
+			})
+			continue
+		}
+
+		response = append(response, RevisionWithContent{
+			RevisionItem: item,
+			Content:      content,
+		})
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"revisions": response,
+		"count":     len(response),
+		"has_more":  len(dueItems) == limit,
+	})
 }
 
 func (h *Handler) CompleteRevision(c *gin.Context) {
-	c.JSON(http.StatusOK, gin.H{"message": "Complete revision - not implemented yet"})
+	revisionID := c.Param("id")
+	if revisionID == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "revision ID is required"})
+		return
+	}
+
+	var req struct {
+		UserID  string `json:"user_id" binding:"required"`
+		Quality int    `json:"quality" binding:"required,min=0,max=5"`
+	}
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid request format"})
+		return
+	}
+
+	// Get the revision item first
+	revisionItem, err := h.revisionService.GetRevisionByContentID(req.UserID, revisionID)
+	if err != nil {
+		log.Printf("CompleteRevision: Error getting revision: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to get revision"})
+		return
+	}
+
+	if revisionItem == nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Revision not found"})
+		return
+	}
+
+	// Update the revision based on quality
+	quality := revision.ReviewQuality(req.Quality)
+	updatedRevision := h.revisionService.UpdateRevisionSchedule(revisionItem, quality)
+
+	// Save the updated revision
+	err = h.revisionService.UpdateRevisionItem(updatedRevision)
+	if err != nil {
+		log.Printf("CompleteRevision: Error updating revision: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update revision"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message":     "Revision completed successfully",
+		"next_review": updatedRevision.NextReview,
+		"interval":    updatedRevision.Interval,
+		"ease_factor": updatedRevision.EaseFactor,
+		"repetitions": updatedRevision.RepetitionCount,
+	})
 }
 
 func (h *Handler) GetRevisionSchedule(c *gin.Context) {
-	c.JSON(http.StatusOK, gin.H{"message": "Get revision schedule - not implemented yet"})
+	userID := c.Query("user_id")
+	if userID == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "user_id is required"})
+		return
+	}
+
+	// Get all revision items for the user (including future ones)
+	allItems, err := h.revisionService.GetAllRevisionItems(userID)
+	if err != nil {
+		log.Printf("GetRevisionSchedule: Error getting revision items: %v", err)
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to get revision schedule"})
+		return
+	}
+
+	type ScheduleItem struct {
+		*models.RevisionItem
+		ContentTitle string `json:"content_title"`
+		ContentType  string `json:"content_type"`
+	}
+
+	var schedule []ScheduleItem
+	for _, item := range allItems {
+		content, err := h.revisionService.GetContentForRevision(userID, item.ContentID)
+
+		scheduleItem := ScheduleItem{
+			RevisionItem: item,
+			ContentTitle: "Unknown Content",
+			ContentType:  "text",
+		}
+
+		if err == nil && content != nil {
+			scheduleItem.ContentTitle = content.Title
+			scheduleItem.ContentType = string(content.ContentType)
+		}
+
+		schedule = append(schedule, scheduleItem)
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"schedule": schedule,
+		"count":    len(schedule),
+	})
 }
 
 // Recall handlers

@@ -316,8 +316,24 @@ func (s *Service) CategorizeContent(title, body string) string {
 
 // Helper functions
 func (s *Service) cleanText(text string) string {
-	// Remove extra whitespace and normalize
-	text = regexp.MustCompile(`\s+`).ReplaceAllString(text, " ")
+	// Preserve line breaks and paragraph structure while cleaning up excessive whitespace
+
+	// First, normalize different types of line breaks to \n
+	text = regexp.MustCompile(`\r\n|\r`).ReplaceAllString(text, "\n")
+
+	// Remove excessive spaces within lines (multiple spaces become single space)
+	text = regexp.MustCompile(`[ \t]+`).ReplaceAllString(text, " ")
+
+	// Preserve intentional line breaks but clean up excessive empty lines (more than 2 consecutive newlines)
+	text = regexp.MustCompile(`\n{3,}`).ReplaceAllString(text, "\n\n")
+
+	// Remove leading/trailing spaces from each line while preserving the line structure
+	lines := strings.Split(text, "\n")
+	for i, line := range lines {
+		lines[i] = strings.TrimSpace(line)
+	}
+	text = strings.Join(lines, "\n")
+
 	return strings.TrimSpace(text)
 }
 

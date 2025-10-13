@@ -11,6 +11,7 @@ import (
 	"self-learning-agent/internal/content"
 	"self-learning-agent/internal/quiz"
 	"self-learning-agent/internal/repositories"
+	"self-learning-agent/internal/revision"
 	"self-learning-agent/internal/storage"
 	"self-learning-agent/pkg/config"
 	"self-learning-agent/pkg/llm"
@@ -45,6 +46,7 @@ func main() {
 	// Initialize services
 	contentService := content.NewService(db)
 	quizService := quiz.NewService(quizRepo, contentRepo, llmClient)
+	revisionService := revision.NewService(db)
 
 	// Set gin mode based on environment
 	if cfg.Server.Environment == "production" {
@@ -58,7 +60,7 @@ func main() {
 	setupMiddleware(router)
 
 	// Initialize API routes with services
-	apiHandler := api.NewHandler(cfg, contentService, quizService)
+	apiHandler := api.NewHandler(cfg, contentService, quizService, revisionService)
 	api.SetupRoutes(router, apiHandler)
 
 	// Setup server

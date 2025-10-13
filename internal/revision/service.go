@@ -1,7 +1,10 @@
 package revision
 
 import (
+	"fmt"
 	"math"
+	"self-learning-agent/internal/repositories"
+	"self-learning-agent/internal/storage"
 	"self-learning-agent/pkg/models"
 	"time"
 
@@ -10,12 +13,16 @@ import (
 
 // Service handles spaced repetition scheduling and algorithms
 type Service struct {
-	// We'll add storage dependencies later
+	revisionRepository *repositories.RevisionRepository
+	contentRepository  *repositories.ContentRepository
 }
 
 // NewService creates a new revision service
-func NewService() *Service {
-	return &Service{}
+func NewService(db *storage.DynamoDBClient) *Service {
+	return &Service{
+		revisionRepository: repositories.NewRevisionRepository(db.GetClient(), db.GetTableName()),
+		contentRepository:  repositories.NewContentRepository(db.GetClient(), db.GetTableName()),
+	}
 }
 
 // SpacedRepetitionConfig holds configuration for the algorithm
@@ -49,7 +56,7 @@ func (s *Service) CreateRevisionItem(userID, contentID string) *models.RevisionI
 		EaseFactor:      GetDefaultConfig().EaseFactorDefault,
 		RepetitionCount: 0,
 		Difficulty:      3, // Medium difficulty by default
-		LastReviewed:    time.Time{},
+		LastReviewed:    nil,
 		Status:          models.RevisionStatusPending,
 		CreatedAt:       time.Now().UTC(),
 	}
@@ -75,7 +82,7 @@ func (s *Service) UpdateRevisionSchedule(item *models.RevisionItem, quality Revi
 
 	// Update repetition count and last reviewed time
 	item.RepetitionCount++
-	item.LastReviewed = now
+	item.LastReviewed = &now
 
 	// Update ease factor based on quality
 	item.EaseFactor = s.calculateNewEaseFactor(item.EaseFactor, quality)
@@ -127,9 +134,51 @@ func (s *Service) UpdateRevisionSchedule(item *models.RevisionItem, quality Revi
 
 // GetDueItems returns items that are due for review
 func (s *Service) GetDueItems(userID string, limit int) ([]*models.RevisionItem, error) {
-	// This would typically query the database
-	// For now, return empty slice as placeholder
-	return []*models.RevisionItem{}, nil
+	// Get all revision items for the user
+	allItems, err := s.revisionRepository.ListByUserID(userID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get revision items: %w", err)
+	}
+
+	// Filter items that are due for review
+	var dueItems []*models.RevisionItem
+
+	for _, item := range allItems {
+		if item.IsDue() && (item.Status == models.RevisionStatusPending || item.Status == models.RevisionStatusDue) {
+			dueItems = append(dueItems, item)
+		}
+	}
+
+	// Prioritize the items
+	dueItems = s.PrioritizeRevisions(dueItems)
+
+	// Apply limit if specified
+	if limit > 0 && len(dueItems) > limit {
+		dueItems = dueItems[:limit]
+	}
+
+	return dueItems, nil
+}
+
+// UpdateRevisionItem saves the updated revision item to the database
+func (s *Service) UpdateRevisionItem(item *models.RevisionItem) error {
+	return s.revisionRepository.Update(item)
+}
+
+// GetRevisionByContentID gets a revision item by content ID
+func (s *Service) GetRevisionByContentID(userID, contentID string) (*models.RevisionItem, error) {
+	return s.revisionRepository.GetByContentID(userID, contentID)
+}
+
+// GetContentForRevision gets content data for a revision session
+func (s *Service) GetContentForRevision(userID, contentID string) (*models.Content, error) {
+	return s.contentRepository.GetByID(userID, contentID)
+}
+
+// GetAllRevisionItems returns all revision items for a user (including future ones)
+func (s *Service) GetAllRevisionItems(userID string) ([]*models.RevisionItem, error) {
+	// Get all revision items for the user from the repository
+	return s.revisionRepository.ListByUserID(userID)
 }
 
 // ScheduleNewContent creates revision schedules for new content
