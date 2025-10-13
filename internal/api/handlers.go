@@ -1,10 +1,13 @@
 package api
 
 import (
+	"fmt"
 	"log"
 	"net/http"
 	"self-learning-agent/internal/content"
+	"self-learning-agent/internal/quiz"
 	"self-learning-agent/pkg/config"
+	"self-learning-agent/pkg/models"
 
 	"github.com/gin-gonic/gin"
 )
@@ -13,13 +16,15 @@ import (
 type Handler struct {
 	config         *config.Config
 	contentService *content.Service
+	quizService    *quiz.Service
 }
 
 // NewHandler creates a new API handler instance
-func NewHandler(cfg *config.Config, contentService *content.Service) *Handler {
+func NewHandler(cfg *config.Config, contentService *content.Service, quizService *quiz.Service) *Handler {
 	return &Handler{
 		config:         cfg,
 		contentService: contentService,
+		quizService:    quizService,
 	}
 }
 
@@ -40,6 +45,7 @@ func SetupRoutes(router *gin.Engine, handler *Handler) {
 		content.PUT("/:id", handler.UpdateContent)
 		content.DELETE("/:id", handler.DeleteContent)
 		content.POST("/search", handler.SearchContent)
+		content.POST("/cleanup-duplicates", handler.CleanupDuplicates)
 	}
 
 	// Revision system routes
@@ -56,6 +62,14 @@ func SetupRoutes(router *gin.Engine, handler *Handler) {
 		recall.GET("/quiz/:content_id", handler.GenerateQuiz)
 		recall.POST("/quiz/submit", handler.SubmitQuiz)
 		recall.GET("/flashcards/:content_id", handler.GetFlashcards)
+	}
+
+	// Quiz routes
+	quizAPI := api.Group("/quiz")
+	{
+		quizAPI.GET("/upcoming", handler.GetUpcomingQuizzes)
+		quizAPI.GET("/completed", handler.GetCompletedQuizzes)
+		quizAPI.POST("/generate", handler.GenerateQuizOnDemand)
 	}
 
 	// Analytics routes
@@ -275,4 +289,147 @@ func (h *Handler) GetRetentionMetrics(c *gin.Context) {
 
 func (h *Handler) GetLearningInsights(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Get learning insights - not implemented yet"})
+}
+
+// Quiz handlers
+func (h *Handler) GetUpcomingQuizzes(c *gin.Context) {
+	// Get user ID from query params
+	userID := c.Query("user_id")
+	if userID == "" {
+		userID = "user_123" // Default for testing
+	}
+
+	quizzes, err := h.quizService.GetUpcomingQuizzes(c.Request.Context(), userID)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Failed to retrieve upcoming quizzes",
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"quizzes": quizzes,
+		"count":   len(quizzes),
+	})
+}
+
+func (h *Handler) GetCompletedQuizzes(c *gin.Context) {
+	// Get user ID and optional month from query params
+	userID := c.Query("user_id")
+	if userID == "" {
+		userID = "user_123" // Default for testing
+	}
+	month := c.Query("month") // Optional YYMM format
+
+	var quizzes []*models.Quiz
+	var err error
+
+	if month != "" {
+		quizzes, err = h.quizService.GetCompletedQuizzesForMonth(c.Request.Context(), userID, month)
+	} else {
+		quizzes, err = h.quizService.GetCompletedQuizzes(c.Request.Context(), userID)
+	}
+
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Failed to retrieve completed quizzes",
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"quizzes": quizzes,
+		"count":   len(quizzes),
+		"month":   month,
+	})
+}
+
+func (h *Handler) GenerateQuizOnDemand(c *gin.Context) {
+	// Get user ID from request body or query params
+	userID := c.Query("user_id")
+	if userID == "" {
+		var req struct {
+			UserID string `json:"user_id"`
+		}
+		if err := c.ShouldBindJSON(&req); err == nil {
+			userID = req.UserID
+		}
+	}
+	if userID == "" {
+		userID = "user_123" // Default for testing
+	}
+
+	quiz, err := h.quizService.GenerateQuizOnDemand(c.Request.Context(), userID)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": fmt.Sprintf("Failed to generate quiz: %v", err),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"quiz":    quiz,
+		"message": "Quiz generated successfully",
+	})
+}
+
+func (h *Handler) CleanupDuplicates(c *gin.Context) {
+	var req struct {
+		UserID string `json:"user_id"`
+	}
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error":   "Invalid request format",
+			"details": err.Error(),
+		})
+		return
+	}
+
+	if req.UserID == "" {
+		req.UserID = "user_123" // Default for testing
+	}
+
+	// Get all content for the user
+	allContent, err := h.contentService.GetUserContent(req.UserID)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": fmt.Sprintf("Failed to get content: %v", err),
+		})
+		return
+	}
+
+	// Track duplicates by title
+	seen := make(map[string]*models.Content)
+	duplicates := []string{}
+
+	for _, content := range allContent {
+		if existing, exists := seen[content.Title]; exists {
+			// Keep the one with earlier created_at, delete the other
+			var toDelete *models.Content
+			if content.CreatedAt.Before(existing.CreatedAt) {
+				toDelete = existing
+				seen[content.Title] = content
+			} else {
+				toDelete = content
+			}
+
+			// Delete the duplicate
+			err := h.contentService.DeleteContent(toDelete.UserID, toDelete.ID)
+			if err != nil {
+				log.Printf("Failed to delete duplicate content %s: %v", toDelete.ID, err)
+			} else {
+				duplicates = append(duplicates, toDelete.ID)
+				log.Printf("Deleted duplicate content: %s (title: %s)", toDelete.ID, toDelete.Title)
+			}
+		} else {
+			seen[content.Title] = content
+		}
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message":            "Cleanup completed",
+		"duplicates_removed": len(duplicates),
+		"removed_ids":        duplicates,
+	})
 }

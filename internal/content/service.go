@@ -34,6 +34,19 @@ func NewService(db *storage.DynamoDBClient) *Service {
 func (s *Service) CreateContent(userID, title, body, category string, tags []string) (*models.Content, error) {
 	fmt.Printf("Service.CreateContent: Starting for user %s, title: %s\n", userID, title)
 
+	// Check if content with same title already exists for this user
+	existingContent, err := s.contentRepository.ListByUserID(userID)
+	if err != nil {
+		fmt.Printf("Service.CreateContent: Error checking existing content: %v\n", err)
+	} else {
+		for _, existing := range existingContent {
+			if existing.Title == title {
+				fmt.Printf("Service.CreateContent: Content with title '%s' already exists for user %s\n", title, userID)
+				return nil, fmt.Errorf("content with title '%s' already exists", title)
+			}
+		}
+	}
+
 	// Process the content
 	content, err := s.ProcessTextContent(userID, title, body, category, tags)
 	if err != nil {

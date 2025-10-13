@@ -26,8 +26,8 @@ const (
 
 // Quiz represents a generated quiz
 type Quiz struct {
-	PK          string     `json:"-" dynamodbav:"pk"`          // partition key: STATUS#<status>#<month>#<userID>
-	SK          string     `json:"-" dynamodbav:"sk"`          // sort key: QUIZ#<scheduledAt>#<quizID>#<contentID>
+	PK          string     `json:"-" dynamodbav:"pk"`          // partition key: QUIZ#<userID>#<status>#<month>
+	SK          string     `json:"-" dynamodbav:"sk"`          // sort key: QUIZ#<scheduledAt>#<quizID>
 	EntityType  string     `json:"-" dynamodbav:"entity_type"` // USER_QUIZ
 	ID          string     `json:"id" dynamodbav:"id"`
 	UserID      string     `json:"user_id" dynamodbav:"user_id"`
@@ -59,10 +59,10 @@ func (q *Quiz) SetKeys() {
 	if q.Status == QuizStatusCompleted && q.CompletedAt != nil {
 		month = q.CompletedAt.Format("0601") // YYMM
 	}
-	// PK includes status, month (if completed), and user ID
-	q.PK = fmt.Sprintf("STATUS#%s#%s#%s", q.Status, month, q.UserID)
-	// SK orders by scheduled time, quiz ID, and content ID
-	q.SK = fmt.Sprintf("QUIZ#%s#%s#%s", q.ScheduledAt.Format(time.RFC3339), q.ID, q.ContentID)
+	// PK: QUIZ#<userID>#<status>#<month>
+	q.PK = fmt.Sprintf("QUIZ#%s#%s#%s", q.UserID, q.Status, month)
+	// SK: QUIZ#<scheduledAt>#<quizID>
+	q.SK = fmt.Sprintf("QUIZ#%s#%s", q.ScheduledAt.Format(time.RFC3339), q.ID)
 	q.EntityType = EntityTypeUserQuiz
 }
 

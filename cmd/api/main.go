@@ -9,8 +9,11 @@ import (
 	"os/signal"
 	"self-learning-agent/internal/api"
 	"self-learning-agent/internal/content"
+	"self-learning-agent/internal/quiz"
+	"self-learning-agent/internal/repositories"
 	"self-learning-agent/internal/storage"
 	"self-learning-agent/pkg/config"
+	"self-learning-agent/pkg/llm"
 	"syscall"
 	"time"
 
@@ -32,8 +35,16 @@ func main() {
 		log.Fatalf("Failed to create tables: %v", err)
 	}
 
+	// Initialize repositories
+	quizRepo := repositories.NewQuizRepository(db.GetClient(), db.GetTableName())
+	contentRepo := repositories.NewContentRepository(db.GetClient(), db.GetTableName())
+
+	// Initialize LLM client
+	llmClient := llm.NewFreeClient()
+
 	// Initialize services
 	contentService := content.NewService(db)
+	quizService := quiz.NewService(quizRepo, contentRepo, llmClient)
 
 	// Set gin mode based on environment
 	if cfg.Server.Environment == "production" {
@@ -47,7 +58,7 @@ func main() {
 	setupMiddleware(router)
 
 	// Initialize API routes with services
-	apiHandler := api.NewHandler(cfg, contentService)
+	apiHandler := api.NewHandler(cfg, contentService, quizService)
 	api.SetupRoutes(router, apiHandler)
 
 	// Setup server

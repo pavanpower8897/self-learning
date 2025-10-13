@@ -1,285 +1,191 @@
 NewDynamoDBClient: region=us-west-2, endpoint=http://localhost:8000
 NewDynamoDBClient: using local DynamoDB endpoint http://localhost:8000 with static credentials
-2025/10/03 18:12:40 DEBUG: Request dynamodb/CreateTable Details:
+2025/10/03 23:00:26 DEBUG: Request dynamodb/CreateTable Details:
 ---[ REQUEST POST-SIGN ]-----------------------------
 POST / HTTP/1.1
 Host: localhost:8000
 User-Agent: aws-sdk-go/1.55.8 (go1.24.3; darwin; arm64)
 Content-Length: 312
 Accept-Encoding: identity
-Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=ef43653b5a06907b79c82ae1f5a0b8cb110bc6f56d46b5ae99d36ee58c3d107a
+Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=e044716ad1b0256e94ba6e1d8ff9c05514a24848cd6c4b3d3c22f05d5cb4c497
 Content-Type: application/x-amz-json-1.0
-X-Amz-Date: 20251003T124240Z
+X-Amz-Date: 20251003T173026Z
 X-Amz-Target: DynamoDB_20120810.CreateTable
 
 {"AttributeDefinitions":[{"AttributeName":"pk","AttributeType":"S"},{"AttributeName":"sk","AttributeType":"S"}],"KeySchema":[{"AttributeName":"pk","KeyType":"HASH"},{"AttributeName":"sk","KeyType":"RANGE"}],"ProvisionedThroughput":{"ReadCapacityUnits":5,"WriteCapacityUnits":5},"TableName":"learning_agent_data"}
 -----------------------------------------------------
-2025/10/03 18:12:40 DEBUG: Response dynamodb/CreateTable Details:
----[ RESPONSE ]--------------------------------------
-HTTP/1.1 400 Bad Request
-Content-Length: 112
-Content-Type: application/x-amz-json-1.0
-Date: Fri, 03 Oct 2025 12:42:40 GMT
-Server: Jetty(12.0.8)
-X-Amzn-Requestid: 8d091af1-558b-4aa8-b674-a1800d57e020
-
-
------------------------------------------------------
-2025/10/03 18:12:40 {"__type":"com.amazonaws.dynamodb.v20120810#ResourceInUseException","Message":"Cannot create preexisting table"}
-2025/10/03 18:12:40 DEBUG: Validate Response dynamodb/CreateTable failed, attempt 0/10, error ResourceInUseException: Cannot create preexisting table
-[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
-
-[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
- - using env:	export GIN_MODE=release
- - using code:	gin.SetMode(gin.ReleaseMode)
-
-[GIN-debug] GET    /health                   --> main.setupMiddleware.func3 (6 handlers)
-[GIN-debug] GET    /static/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (6 handlers)
-[GIN-debug] HEAD   /static/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (6 handlers)
-[GIN-debug] GET    /                         --> self-learning-agent/internal/api.SetupRoutes.(*RouterGroup).StaticFile.func1 (6 handlers)
-[GIN-debug] HEAD   /                         --> self-learning-agent/internal/api.SetupRoutes.(*RouterGroup).StaticFile.func1 (6 handlers)
-[GIN-debug] GET    /api/v1/content           --> self-learning-agent/internal/api.(*Handler).ListContent-fm (6 handlers)
-[GIN-debug] POST   /api/v1/content           --> self-learning-agent/internal/api.(*Handler).CreateContent-fm (6 handlers)
-[GIN-debug] GET    /api/v1/content/:id       --> self-learning-agent/internal/api.(*Handler).GetContent-fm (6 handlers)
-[GIN-debug] PUT    /api/v1/content/:id       --> self-learning-agent/internal/api.(*Handler).UpdateContent-fm (6 handlers)
-[GIN-debug] DELETE /api/v1/content/:id       --> self-learning-agent/internal/api.(*Handler).DeleteContent-fm (6 handlers)
-[GIN-debug] POST   /api/v1/content/search    --> self-learning-agent/internal/api.(*Handler).SearchContent-fm (6 handlers)
-[GIN-debug] GET    /api/v1/revisions/due     --> self-learning-agent/internal/api.(*Handler).GetDueRevisions-fm (6 handlers)
-[GIN-debug] POST   /api/v1/revisions/:id/complete --> self-learning-agent/internal/api.(*Handler).CompleteRevision-fm (6 handlers)
-[GIN-debug] GET    /api/v1/revisions/schedule --> self-learning-agent/internal/api.(*Handler).GetRevisionSchedule-fm (6 handlers)
-[GIN-debug] GET    /api/v1/recall/quiz/:content_id --> self-learning-agent/internal/api.(*Handler).GenerateQuiz-fm (6 handlers)
-[GIN-debug] POST   /api/v1/recall/quiz/submit --> self-learning-agent/internal/api.(*Handler).SubmitQuiz-fm (6 handlers)
-[GIN-debug] GET    /api/v1/recall/flashcards/:content_id --> self-learning-agent/internal/api.(*Handler).GetFlashcards-fm (6 handlers)
-[GIN-debug] GET    /api/v1/analytics/progress --> self-learning-agent/internal/api.(*Handler).GetProgress-fm (6 handlers)
-[GIN-debug] GET    /api/v1/analytics/retention --> self-learning-agent/internal/api.(*Handler).GetRetentionMetrics-fm (6 handlers)
-[GIN-debug] GET    /api/v1/analytics/insights --> self-learning-agent/internal/api.(*Handler).GetLearningInsights-fm (6 handlers)
-2025/10/03 18:12:40 Starting server on localhost:8080
-2025/10/03 18:12:44 CreateContent: Starting content creation request
-2025/10/03 18:12:44 CreateContent: Creating content for user user_123, title: Test
-Service.CreateContent: Starting for user user_123, title: Test
-Service.CreateContent: Content processed, ID: e028d2a4-05a7-46b5-98fe-f5dcbddb4939
-ContentRepository.Create: Starting for content ID e028d2a4-05a7-46b5-98fe-f5dcbddb4939, UserID: user_123
-ContentRepository.Create: Keys set - PK: USER_CONTENT#user_123, SK: USER_CONTENT#e028d2a4-05a7-46b5-98fe-f5dcbddb4939
-ContentRepository.Create: Content marshalled, putting to table: learning_agent_data
-2025/10/03 18:12:44 DEBUG: Request dynamodb/PutItem Details:
+2025/10/03 23:00:26 DEBUG: Send Request dynamodb/CreateTable failed, attempt 0/10, error RequestError: send request failed
+caused by: Post "http://localhost:8000/": dial tcp 127.0.0.1:8000: connect: connection refused
+2025/10/03 23:00:26 DEBUG: Retrying Request dynamodb/CreateTable, attempt 1
+2025/10/03 23:00:26 DEBUG: Request dynamodb/CreateTable Details:
 ---[ REQUEST POST-SIGN ]-----------------------------
 POST / HTTP/1.1
 Host: localhost:8000
 User-Agent: aws-sdk-go/1.55.8 (go1.24.3; darwin; arm64)
-Content-Length: 625
+Content-Length: 312
 Accept-Encoding: identity
-Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=43dfda212464ac9ac799fed6d6fec58deb0d1a4242207d6c3acc1fab1bae8663
+Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=e044716ad1b0256e94ba6e1d8ff9c05514a24848cd6c4b3d3c22f05d5cb4c497
 Content-Type: application/x-amz-json-1.0
-X-Amz-Date: 20251003T124244Z
-X-Amz-Target: DynamoDB_20120810.PutItem
+X-Amz-Date: 20251003T173026Z
+X-Amz-Target: DynamoDB_20120810.CreateTable
 
-{"Item":{"body":{"S":"Test body"},"category":{"S":"test"},"content_type":{"S":"text"},"created_at":{"S":"2025-10-03T12:42:44.059966Z"},"entity_type":{"S":"USER_CONTENT"},"estimated_read_time":{"N":"1"},"id":{"S":"e028d2a4-05a7-46b5-98fe-f5dcbddb4939"},"metadata":{"NULL":true},"pk":{"S":"USER_CONTENT#user_123"},"sk":{"S":"USER_CONTENT#e028d2a4-05a7-46b5-98fe-f5dcbddb4939"},"source":{"S":"manual_input"},"tags":{"L":[{"S":"tag1"}]},"title":{"S":"Test"},"updated_at":{"S":"2025-10-03T12:42:44.059966Z"},"user_id":{"S":"user_123"},"vector_id":{"S":"vec_9e6d428145fa"},"word_count":{"N":"2"}},"TableName":"learning_agent_data"}
+{"AttributeDefinitions":[{"AttributeName":"pk","AttributeType":"S"},{"AttributeName":"sk","AttributeType":"S"}],"KeySchema":[{"AttributeName":"pk","KeyType":"HASH"},{"AttributeName":"sk","KeyType":"RANGE"}],"ProvisionedThroughput":{"ReadCapacityUnits":5,"WriteCapacityUnits":5},"TableName":"learning_agent_data"}
 -----------------------------------------------------
-2025/10/03 18:12:44 DEBUG: Response dynamodb/PutItem Details:
----[ RESPONSE ]--------------------------------------
-HTTP/1.1 200 OK
-Content-Length: 2
-Content-Type: application/x-amz-json-1.0
-Date: Fri, 03 Oct 2025 12:42:44 GMT
-Server: Jetty(12.0.8)
-X-Amz-Crc32: 2745614147
-X-Amzn-Requestid: c46c3ac3-33ff-4074-a6a0-7527d4afefaf
-
-
------------------------------------------------------
-2025/10/03 18:12:44 {}
-ContentRepository.Create: Successfully saved content to DynamoDB
-Service.CreateContent: Content saved to repository
-2025/10/03 18:12:44 DEBUG: Request dynamodb/PutItem Details:
+2025/10/03 23:00:26 DEBUG: Send Request dynamodb/CreateTable failed, attempt 1/10, error RequestError: send request failed
+caused by: Post "http://localhost:8000/": dial tcp 127.0.0.1:8000: connect: connection refused
+2025/10/03 23:00:26 DEBUG: Retrying Request dynamodb/CreateTable, attempt 2
+2025/10/03 23:00:26 DEBUG: Request dynamodb/CreateTable Details:
 ---[ REQUEST POST-SIGN ]-----------------------------
 POST / HTTP/1.1
 Host: localhost:8000
 User-Agent: aws-sdk-go/1.55.8 (go1.24.3; darwin; arm64)
-Content-Length: 573
+Content-Length: 312
 Accept-Encoding: identity
-Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=2122431645b1e0b746ccc9d567499d15eb267ebe2e85f397aa69255f0ea65681
+Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=e044716ad1b0256e94ba6e1d8ff9c05514a24848cd6c4b3d3c22f05d5cb4c497
 Content-Type: application/x-amz-json-1.0
-X-Amz-Date: 20251003T124244Z
-X-Amz-Target: DynamoDB_20120810.PutItem
+X-Amz-Date: 20251003T173026Z
+X-Amz-Target: DynamoDB_20120810.CreateTable
 
-{"Item":{"content_id":{"S":"e028d2a4-05a7-46b5-98fe-f5dcbddb4939"},"created_at":{"S":"2025-10-03T12:42:44.075085Z"},"difficulty":{"N":"0"},"ease_factor":{"N":"2.5"},"entity_type":{"S":"USER_REVISION"},"id":{"S":"6e09f078-1b76-4503-949e-4677fa39ebae"},"interval":{"N":"2"},"last_reviewed":{"NULL":true},"next_review":{"S":"2025-10-05T18:12:44.075083+05:30"},"pk":{"S":"USER_REVISION#user_123"},"repetition_count":{"N":"0"},"sk":{"S":"USER_REVISION#e028d2a4-05a7-46b5-98fe-f5dcbddb4939"},"status":{"S":"pending"},"user_id":{"S":"user_123"}},"TableName":"learning_agent_data"}
+{"AttributeDefinitions":[{"AttributeName":"pk","AttributeType":"S"},{"AttributeName":"sk","AttributeType":"S"}],"KeySchema":[{"AttributeName":"pk","KeyType":"HASH"},{"AttributeName":"sk","KeyType":"RANGE"}],"ProvisionedThroughput":{"ReadCapacityUnits":5,"WriteCapacityUnits":5},"TableName":"learning_agent_data"}
 -----------------------------------------------------
-2025/10/03 18:12:44 DEBUG: Response dynamodb/PutItem Details:
----[ RESPONSE ]--------------------------------------
-HTTP/1.1 200 OK
-Content-Length: 2
-Content-Type: application/x-amz-json-1.0
-Date: Fri, 03 Oct 2025 12:42:44 GMT
-Server: Jetty(12.0.8)
-X-Amz-Crc32: 2745614147
-X-Amzn-Requestid: ff0a2c14-3781-47a2-aca7-de5e13a61c2f
-
-
------------------------------------------------------
-2025/10/03 18:12:44 {}
-127.0.0.1 - [Fri, 03 Oct 2025 18:12:44 IST] "POST /api/v1/content HTTP/1.1 201 22.260416ms "curl/8.9.1" "
-[GIN] 2025/10/03 - 18:12:44 | 201 |   22.277542ms |       127.0.0.1 | POST     "/api/v1/content"
-127.0.0.1 - [Fri, 03 Oct 2025 18:13:09 IST] "GET / HTTP/1.1 304 729.875µs "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36" "
-[GIN] 2025/10/03 - 18:13:09 | 304 |    1.002167ms |       127.0.0.1 | GET      "/"
-127.0.0.1 - [Fri, 03 Oct 2025 18:13:09 IST] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1 404 375ns "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" "
-[GIN] 2025/10/03 - 18:13:09 | 404 |       74.75µs |       127.0.0.1 | GET      "/.well-known/appspecific/com.chrome.devtools.json"
-2025/10/03 18:13:09 DEBUG: Request dynamodb/Query Details:
+2025/10/03 23:00:26 DEBUG: Send Request dynamodb/CreateTable failed, attempt 2/10, error RequestError: send request failed
+caused by: Post "http://localhost:8000/": dial tcp 127.0.0.1:8000: connect: connection refused
+2025/10/03 23:00:27 DEBUG: Retrying Request dynamodb/CreateTable, attempt 3
+2025/10/03 23:00:27 DEBUG: Request dynamodb/CreateTable Details:
 ---[ REQUEST POST-SIGN ]-----------------------------
 POST / HTTP/1.1
 Host: localhost:8000
 User-Agent: aws-sdk-go/1.55.8 (go1.24.3; darwin; arm64)
-Content-Length: 453
+Content-Length: 312
 Accept-Encoding: identity
-Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=20e2a65f0188f7a91b6e9a8ce8eb6cb3d74c2761a04bac615ca7a8361a7e1f1c
+Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=2b24eb5a3911379f62543c0feedd5d031e53b10abcd90b1e027054d4fdf9bcfe
 Content-Type: application/x-amz-json-1.0
-X-Amz-Date: 20251003T124309Z
-X-Amz-Target: DynamoDB_20120810.Query
+X-Amz-Date: 20251003T173027Z
+X-Amz-Target: DynamoDB_20120810.CreateTable
 
-{"ExpressionAttributeNames":{"#src":"source"},"ExpressionAttributeValues":{":pk":{"S":"USER_CONTENT#user_123"},":sk_prefix":{"S":"USER_CONTENT#"}},"KeyConditionExpression":"pk = :pk AND begins_with(sk, :sk_prefix)","ProjectionExpression":"pk, sk, entity_type, id, user_id, title, content_type, category, tags, #src, metadata, created_at, updated_at, vector_id, word_count, estimated_read_time","ScanIndexForward":false,"TableName":"learning_agent_data"}
+{"AttributeDefinitions":[{"AttributeName":"pk","AttributeType":"S"},{"AttributeName":"sk","AttributeType":"S"}],"KeySchema":[{"AttributeName":"pk","KeyType":"HASH"},{"AttributeName":"sk","KeyType":"RANGE"}],"ProvisionedThroughput":{"ReadCapacityUnits":5,"WriteCapacityUnits":5},"TableName":"learning_agent_data"}
 -----------------------------------------------------
-2025/10/03 18:13:09 DEBUG: Response dynamodb/Query Details:
----[ RESPONSE ]--------------------------------------
-HTTP/1.1 200 OK
-Content-Length: 6840
-Content-Type: application/x-amz-json-1.0
-Date: Fri, 03 Oct 2025 12:43:09 GMT
-Server: Jetty(12.0.8)
-X-Amz-Crc32: 2331861673
-X-Amzn-Requestid: a8119c8d-9de2-48ac-906a-a2d48c3b1617
-
-
------------------------------------------------------
-2025/10/03 18:13:09 {"Items":[{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:42:44.059966Z"},"source":{"S":"manual_input"},"title":{"S":"Test"},"tags":{"L":[{"S":"tag1"}]},"word_count":{"N":"2"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:42:44.059966Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#e028d2a4-05a7-46b5-98fe-f5dcbddb4939"},"vector_id":{"S":"vec_9e6d428145fa"},"id":{"S":"e028d2a4-05a7-46b5-98fe-f5dcbddb4939"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"test"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T08:06:49.027971Z"},"source":{"S":"manual_input"},"title":{"S":"AI"},"tags":{"L":[{"NULL":true}]},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T08:06:49.027971Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#a3c99f79-f0aa-4274-a16e-a156f86f1d63"},"vector_id":{"S":"vec_6138d7356ea2"},"id":{"S":"a3c99f79-f0aa-4274-a16e-a156f86f1d63"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T08:06:49.027971Z"},"source":{"S":"manual_input"},"title":{"S":"AI"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T16:05:58.76533+05:30"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#a3c99f79-f0aa-4274-a16e-a156f86f1d63"},"vector_id":{"S":"vec_f4662fdbd865"},"id":{"S":"a3c99f79-f0aa-4274-a16e-a156f86f1d63"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T10:33:02.363925Z"},"source":{"S":"manual_input"},"title":{"S":"Edit Test Content"},"tags":{"L":[{"S":"edit"},{"S":"test"},{"S":"update"}]},"word_count":{"N":"13"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T10:33:02.363925Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#8c3d8bf5-ffba-4a08-be1d-bc015459b162"},"vector_id":{"S":"vec_7c30ba0c12a2"},"id":{"S":"8c3d8bf5-ffba-4a08-be1d-bc015459b162"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"testing"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T10:33:02.363925Z"},"source":{"S":"manual_input"},"title":{"S":"UPDATED: Edit Test Content"},"tags":{"L":[{"S":"edit"},{"S":"test"},{"S":"updated"},{"S":"success"}]},"word_count":{"N":"11"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T16:03:15.570749+05:30"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#8c3d8bf5-ffba-4a08-be1d-bc015459b162"},"vector_id":{"S":"vec_182cf359a02c"},"id":{"S":"8c3d8bf5-ffba-4a08-be1d-bc015459b162"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"testing-updated"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T08:01:25.678859Z"},"source":{"S":"manual_input"},"title":{"S":"AI"},"tags":{"L":[{"NULL":true}]},"word_count":{"N":"2"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T08:01:25.678859Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#8a429986-e4ea-4699-8b3b-e83909420087"},"vector_id":{"S":"vec_6c0841b106c2"},"id":{"S":"8a429986-e4ea-4699-8b3b-e83909420087"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T08:01:25.678859Z"},"source":{"S":"manual_input"},"title":{"S":"AI"},"tags":{"NULL":true},"word_count":{"N":"2"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T17:00:40.818081+05:30"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#8a429986-e4ea-4699-8b3b-e83909420087"},"vector_id":{"S":"vec_89d346520072"},"id":{"S":"8a429986-e4ea-4699-8b3b-e83909420087"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T11:37:12.284797Z"},"source":{"S":"manual_input"},"title":{"S":"AI123"},"tags":{"NULL":true},"word_count":{"N":"2"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T11:37:12.284798Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#56ef0d47-b7fa-4f74-be22-9b6256341f77"},"vector_id":{"S":"vec_87528d55f150"},"id":{"S":"56ef0d47-b7fa-4f74-be22-9b6256341f77"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:28:11.344114Z"},"source":{"S":"manual_input"},"title":{"S":"HI"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:28:11.344115Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#4d67f6d3-7f40-427a-9a46-21e3871d7638"},"vector_id":{"S":"vec_4201889755c7"},"id":{"S":"4d67f6d3-7f40-427a-9a46-21e3871d7638"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:36:16.392203Z"},"source":{"S":"manual_input"},"title":{"S":"hi"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:36:16.392204Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#4969fa59-e279-4cd7-8f1f-ac4309f8d3a6"},"vector_id":{"S":"vec_a722361b288d"},"id":{"S":"4969fa59-e279-4cd7-8f1f-ac4309f8d3a6"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:33:05.50959Z"},"source":{"S":"manual_input"},"title":{"S":"HII"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:33:05.509591Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#38e95191-8a68-4f32-bd2f-c084cd63afba"},"vector_id":{"S":"vec_36decc812756"},"id":{"S":"38e95191-8a68-4f32-bd2f-c084cd63afba"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:33:24.284133Z"},"source":{"S":"manual_input"},"title":{"S":"HII"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:33:24.284133Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#3674b447-8361-4af9-9797-2bc5d5049c0c"},"vector_id":{"S":"vec_ea01b0046b5d"},"id":{"S":"3674b447-8361-4af9-9797-2bc5d5049c0c"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}}],"Count":12,"ScannedCount":12}
-127.0.0.1 - [Fri, 03 Oct 2025 18:13:09 IST] "GET /api/v1/content?user_id=user_123 HTTP/1.1 200 9.784792ms "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36" "
-[GIN] 2025/10/03 - 18:13:09 | 200 |    9.817666ms |       127.0.0.1 | GET      "/api/v1/content?user_id=user_123"
-2025/10/03 18:13:09 DEBUG: Request dynamodb/Query Details:
+2025/10/03 23:00:27 DEBUG: Send Request dynamodb/CreateTable failed, attempt 3/10, error RequestError: send request failed
+caused by: Post "http://localhost:8000/": dial tcp 127.0.0.1:8000: connect: connection refused
+2025/10/03 23:00:27 DEBUG: Retrying Request dynamodb/CreateTable, attempt 4
+2025/10/03 23:00:27 DEBUG: Request dynamodb/CreateTable Details:
 ---[ REQUEST POST-SIGN ]-----------------------------
 POST / HTTP/1.1
 Host: localhost:8000
 User-Agent: aws-sdk-go/1.55.8 (go1.24.3; darwin; arm64)
-Content-Length: 453
+Content-Length: 312
 Accept-Encoding: identity
-Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=20e2a65f0188f7a91b6e9a8ce8eb6cb3d74c2761a04bac615ca7a8361a7e1f1c
+Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=2b24eb5a3911379f62543c0feedd5d031e53b10abcd90b1e027054d4fdf9bcfe
 Content-Type: application/x-amz-json-1.0
-X-Amz-Date: 20251003T124309Z
-X-Amz-Target: DynamoDB_20120810.Query
+X-Amz-Date: 20251003T173027Z
+X-Amz-Target: DynamoDB_20120810.CreateTable
 
-{"ExpressionAttributeNames":{"#src":"source"},"ExpressionAttributeValues":{":pk":{"S":"USER_CONTENT#user_123"},":sk_prefix":{"S":"USER_CONTENT#"}},"KeyConditionExpression":"pk = :pk AND begins_with(sk, :sk_prefix)","ProjectionExpression":"pk, sk, entity_type, id, user_id, title, content_type, category, tags, #src, metadata, created_at, updated_at, vector_id, word_count, estimated_read_time","ScanIndexForward":false,"TableName":"learning_agent_data"}
+{"AttributeDefinitions":[{"AttributeName":"pk","AttributeType":"S"},{"AttributeName":"sk","AttributeType":"S"}],"KeySchema":[{"AttributeName":"pk","KeyType":"HASH"},{"AttributeName":"sk","KeyType":"RANGE"}],"ProvisionedThroughput":{"ReadCapacityUnits":5,"WriteCapacityUnits":5},"TableName":"learning_agent_data"}
 -----------------------------------------------------
-2025/10/03 18:13:09 DEBUG: Response dynamodb/Query Details:
----[ RESPONSE ]--------------------------------------
-HTTP/1.1 200 OK
-Content-Length: 6840
-Content-Type: application/x-amz-json-1.0
-Date: Fri, 03 Oct 2025 12:43:09 GMT
-Server: Jetty(12.0.8)
-X-Amz-Crc32: 2331861673
-X-Amzn-Requestid: 13544203-15b6-4011-9b69-2b39fcf17c21
-
-
------------------------------------------------------
-2025/10/03 18:13:09 {"Items":[{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:42:44.059966Z"},"source":{"S":"manual_input"},"title":{"S":"Test"},"tags":{"L":[{"S":"tag1"}]},"word_count":{"N":"2"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:42:44.059966Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#e028d2a4-05a7-46b5-98fe-f5dcbddb4939"},"vector_id":{"S":"vec_9e6d428145fa"},"id":{"S":"e028d2a4-05a7-46b5-98fe-f5dcbddb4939"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"test"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T08:06:49.027971Z"},"source":{"S":"manual_input"},"title":{"S":"AI"},"tags":{"L":[{"NULL":true}]},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T08:06:49.027971Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#a3c99f79-f0aa-4274-a16e-a156f86f1d63"},"vector_id":{"S":"vec_6138d7356ea2"},"id":{"S":"a3c99f79-f0aa-4274-a16e-a156f86f1d63"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T08:06:49.027971Z"},"source":{"S":"manual_input"},"title":{"S":"AI"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T16:05:58.76533+05:30"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#a3c99f79-f0aa-4274-a16e-a156f86f1d63"},"vector_id":{"S":"vec_f4662fdbd865"},"id":{"S":"a3c99f79-f0aa-4274-a16e-a156f86f1d63"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T10:33:02.363925Z"},"source":{"S":"manual_input"},"title":{"S":"Edit Test Content"},"tags":{"L":[{"S":"edit"},{"S":"test"},{"S":"update"}]},"word_count":{"N":"13"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T10:33:02.363925Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#8c3d8bf5-ffba-4a08-be1d-bc015459b162"},"vector_id":{"S":"vec_7c30ba0c12a2"},"id":{"S":"8c3d8bf5-ffba-4a08-be1d-bc015459b162"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"testing"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T10:33:02.363925Z"},"source":{"S":"manual_input"},"title":{"S":"UPDATED: Edit Test Content"},"tags":{"L":[{"S":"edit"},{"S":"test"},{"S":"updated"},{"S":"success"}]},"word_count":{"N":"11"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T16:03:15.570749+05:30"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#8c3d8bf5-ffba-4a08-be1d-bc015459b162"},"vector_id":{"S":"vec_182cf359a02c"},"id":{"S":"8c3d8bf5-ffba-4a08-be1d-bc015459b162"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"testing-updated"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T08:01:25.678859Z"},"source":{"S":"manual_input"},"title":{"S":"AI"},"tags":{"L":[{"NULL":true}]},"word_count":{"N":"2"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T08:01:25.678859Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#8a429986-e4ea-4699-8b3b-e83909420087"},"vector_id":{"S":"vec_6c0841b106c2"},"id":{"S":"8a429986-e4ea-4699-8b3b-e83909420087"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T08:01:25.678859Z"},"source":{"S":"manual_input"},"title":{"S":"AI"},"tags":{"NULL":true},"word_count":{"N":"2"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T17:00:40.818081+05:30"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#8a429986-e4ea-4699-8b3b-e83909420087"},"vector_id":{"S":"vec_89d346520072"},"id":{"S":"8a429986-e4ea-4699-8b3b-e83909420087"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T11:37:12.284797Z"},"source":{"S":"manual_input"},"title":{"S":"AI123"},"tags":{"NULL":true},"word_count":{"N":"2"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T11:37:12.284798Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#56ef0d47-b7fa-4f74-be22-9b6256341f77"},"vector_id":{"S":"vec_87528d55f150"},"id":{"S":"56ef0d47-b7fa-4f74-be22-9b6256341f77"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:28:11.344114Z"},"source":{"S":"manual_input"},"title":{"S":"HI"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:28:11.344115Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#4d67f6d3-7f40-427a-9a46-21e3871d7638"},"vector_id":{"S":"vec_4201889755c7"},"id":{"S":"4d67f6d3-7f40-427a-9a46-21e3871d7638"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:36:16.392203Z"},"source":{"S":"manual_input"},"title":{"S":"hi"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:36:16.392204Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#4969fa59-e279-4cd7-8f1f-ac4309f8d3a6"},"vector_id":{"S":"vec_a722361b288d"},"id":{"S":"4969fa59-e279-4cd7-8f1f-ac4309f8d3a6"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:33:05.50959Z"},"source":{"S":"manual_input"},"title":{"S":"HII"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:33:05.509591Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#38e95191-8a68-4f32-bd2f-c084cd63afba"},"vector_id":{"S":"vec_36decc812756"},"id":{"S":"38e95191-8a68-4f32-bd2f-c084cd63afba"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:33:24.284133Z"},"source":{"S":"manual_input"},"title":{"S":"HII"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:33:24.284133Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#3674b447-8361-4af9-9797-2bc5d5049c0c"},"vector_id":{"S":"vec_ea01b0046b5d"},"id":{"S":"3674b447-8361-4af9-9797-2bc5d5049c0c"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}}],"Count":12,"ScannedCount":12}
-127.0.0.1 - [Fri, 03 Oct 2025 18:13:09 IST] "GET /api/v1/content?user_id=user_123 HTTP/1.1 200 6.837083ms "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36" "
-[GIN] 2025/10/03 - 18:13:09 | 200 |    6.877667ms |       127.0.0.1 | GET      "/api/v1/content?user_id=user_123"
-2025/10/03 18:14:21 DEBUG: Request dynamodb/Query Details:
+2025/10/03 23:00:27 DEBUG: Send Request dynamodb/CreateTable failed, attempt 4/10, error RequestError: send request failed
+caused by: Post "http://localhost:8000/": dial tcp 127.0.0.1:8000: connect: connection refused
+2025/10/03 23:00:29 DEBUG: Retrying Request dynamodb/CreateTable, attempt 5
+2025/10/03 23:00:29 DEBUG: Request dynamodb/CreateTable Details:
 ---[ REQUEST POST-SIGN ]-----------------------------
 POST / HTTP/1.1
 Host: localhost:8000
 User-Agent: aws-sdk-go/1.55.8 (go1.24.3; darwin; arm64)
-Content-Length: 453
+Content-Length: 312
 Accept-Encoding: identity
-Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=753b934e69937a8e017f4cd92cb67b95b0f41fb905658752ab1a4582ec6df589
+Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=cd25bb04ec05d4b4e88ce5aae87d14ea8c839e939431d1aedb5547cfc7ea946a
 Content-Type: application/x-amz-json-1.0
-X-Amz-Date: 20251003T124421Z
-X-Amz-Target: DynamoDB_20120810.Query
+X-Amz-Date: 20251003T173029Z
+X-Amz-Target: DynamoDB_20120810.CreateTable
 
-{"ExpressionAttributeNames":{"#src":"source"},"ExpressionAttributeValues":{":pk":{"S":"USER_CONTENT#user_123"},":sk_prefix":{"S":"USER_CONTENT#"}},"KeyConditionExpression":"pk = :pk AND begins_with(sk, :sk_prefix)","ProjectionExpression":"pk, sk, entity_type, id, user_id, title, content_type, category, tags, #src, metadata, created_at, updated_at, vector_id, word_count, estimated_read_time","ScanIndexForward":false,"TableName":"learning_agent_data"}
+{"AttributeDefinitions":[{"AttributeName":"pk","AttributeType":"S"},{"AttributeName":"sk","AttributeType":"S"}],"KeySchema":[{"AttributeName":"pk","KeyType":"HASH"},{"AttributeName":"sk","KeyType":"RANGE"}],"ProvisionedThroughput":{"ReadCapacityUnits":5,"WriteCapacityUnits":5},"TableName":"learning_agent_data"}
 -----------------------------------------------------
-2025/10/03 18:14:21 DEBUG: Response dynamodb/Query Details:
----[ RESPONSE ]--------------------------------------
-HTTP/1.1 200 OK
-Content-Length: 6840
-Content-Type: application/x-amz-json-1.0
-Date: Fri, 03 Oct 2025 12:44:21 GMT
-Server: Jetty(12.0.8)
-X-Amz-Crc32: 2331861673
-X-Amzn-Requestid: ac54abfc-39a7-44e4-849f-9c186801e1c0
-
-
------------------------------------------------------
-2025/10/03 18:14:21 {"Items":[{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:42:44.059966Z"},"source":{"S":"manual_input"},"title":{"S":"Test"},"tags":{"L":[{"S":"tag1"}]},"word_count":{"N":"2"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:42:44.059966Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#e028d2a4-05a7-46b5-98fe-f5dcbddb4939"},"vector_id":{"S":"vec_9e6d428145fa"},"id":{"S":"e028d2a4-05a7-46b5-98fe-f5dcbddb4939"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"test"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T08:06:49.027971Z"},"source":{"S":"manual_input"},"title":{"S":"AI"},"tags":{"L":[{"NULL":true}]},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T08:06:49.027971Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#a3c99f79-f0aa-4274-a16e-a156f86f1d63"},"vector_id":{"S":"vec_6138d7356ea2"},"id":{"S":"a3c99f79-f0aa-4274-a16e-a156f86f1d63"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T08:06:49.027971Z"},"source":{"S":"manual_input"},"title":{"S":"AI"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T16:05:58.76533+05:30"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#a3c99f79-f0aa-4274-a16e-a156f86f1d63"},"vector_id":{"S":"vec_f4662fdbd865"},"id":{"S":"a3c99f79-f0aa-4274-a16e-a156f86f1d63"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T10:33:02.363925Z"},"source":{"S":"manual_input"},"title":{"S":"Edit Test Content"},"tags":{"L":[{"S":"edit"},{"S":"test"},{"S":"update"}]},"word_count":{"N":"13"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T10:33:02.363925Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#8c3d8bf5-ffba-4a08-be1d-bc015459b162"},"vector_id":{"S":"vec_7c30ba0c12a2"},"id":{"S":"8c3d8bf5-ffba-4a08-be1d-bc015459b162"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"testing"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T10:33:02.363925Z"},"source":{"S":"manual_input"},"title":{"S":"UPDATED: Edit Test Content"},"tags":{"L":[{"S":"edit"},{"S":"test"},{"S":"updated"},{"S":"success"}]},"word_count":{"N":"11"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T16:03:15.570749+05:30"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#8c3d8bf5-ffba-4a08-be1d-bc015459b162"},"vector_id":{"S":"vec_182cf359a02c"},"id":{"S":"8c3d8bf5-ffba-4a08-be1d-bc015459b162"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"testing-updated"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T08:01:25.678859Z"},"source":{"S":"manual_input"},"title":{"S":"AI"},"tags":{"L":[{"NULL":true}]},"word_count":{"N":"2"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T08:01:25.678859Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#8a429986-e4ea-4699-8b3b-e83909420087"},"vector_id":{"S":"vec_6c0841b106c2"},"id":{"S":"8a429986-e4ea-4699-8b3b-e83909420087"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T08:01:25.678859Z"},"source":{"S":"manual_input"},"title":{"S":"AI"},"tags":{"NULL":true},"word_count":{"N":"2"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T17:00:40.818081+05:30"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#8a429986-e4ea-4699-8b3b-e83909420087"},"vector_id":{"S":"vec_89d346520072"},"id":{"S":"8a429986-e4ea-4699-8b3b-e83909420087"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T11:37:12.284797Z"},"source":{"S":"manual_input"},"title":{"S":"AI123"},"tags":{"NULL":true},"word_count":{"N":"2"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T11:37:12.284798Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#56ef0d47-b7fa-4f74-be22-9b6256341f77"},"vector_id":{"S":"vec_87528d55f150"},"id":{"S":"56ef0d47-b7fa-4f74-be22-9b6256341f77"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:28:11.344114Z"},"source":{"S":"manual_input"},"title":{"S":"HI"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:28:11.344115Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#4d67f6d3-7f40-427a-9a46-21e3871d7638"},"vector_id":{"S":"vec_4201889755c7"},"id":{"S":"4d67f6d3-7f40-427a-9a46-21e3871d7638"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:36:16.392203Z"},"source":{"S":"manual_input"},"title":{"S":"hi"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:36:16.392204Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#4969fa59-e279-4cd7-8f1f-ac4309f8d3a6"},"vector_id":{"S":"vec_a722361b288d"},"id":{"S":"4969fa59-e279-4cd7-8f1f-ac4309f8d3a6"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:33:05.50959Z"},"source":{"S":"manual_input"},"title":{"S":"HII"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:33:05.509591Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#38e95191-8a68-4f32-bd2f-c084cd63afba"},"vector_id":{"S":"vec_36decc812756"},"id":{"S":"38e95191-8a68-4f32-bd2f-c084cd63afba"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}},{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:33:24.284133Z"},"source":{"S":"manual_input"},"title":{"S":"HII"},"tags":{"NULL":true},"word_count":{"N":"1"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:33:24.284133Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#3674b447-8361-4af9-9797-2bc5d5049c0c"},"vector_id":{"S":"vec_ea01b0046b5d"},"id":{"S":"3674b447-8361-4af9-9797-2bc5d5049c0c"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"General"}}],"Count":12,"ScannedCount":12}
-127.0.0.1 - [Fri, 03 Oct 2025 18:14:21 IST] "GET /api/v1/content?user_id=user_123 HTTP/1.1 200 21.317083ms "curl/8.9.1" "
-[GIN] 2025/10/03 - 18:14:21 | 200 |   21.333292ms |       127.0.0.1 | GET      "/api/v1/content?user_id=user_123"
-2025/10/03 18:14:31 DeleteContent: Starting deletion for content e028d2a4-05a7-46b5-98fe-f5dcbddb4939, user user_123
-Service.DeleteContent: Starting deletion for content e028d2a4-05a7-46b5-98fe-f5dcbddb4939, user user_123
-ContentRepository.Delete: Attempting to delete pk=USER_CONTENT#user_123, sk=USER_CONTENT#e028d2a4-05a7-46b5-98fe-f5dcbddb4939
-2025/10/03 18:14:31 DEBUG: Request dynamodb/DeleteItem Details:
+2025/10/03 23:00:29 DEBUG: Send Request dynamodb/CreateTable failed, attempt 5/10, error RequestError: send request failed
+caused by: Post "http://localhost:8000/": dial tcp 127.0.0.1:8000: connect: connection refused
+2025/10/03 23:00:31 DEBUG: Retrying Request dynamodb/CreateTable, attempt 6
+2025/10/03 23:00:31 DEBUG: Request dynamodb/CreateTable Details:
 ---[ REQUEST POST-SIGN ]-----------------------------
 POST / HTTP/1.1
 Host: localhost:8000
 User-Agent: aws-sdk-go/1.55.8 (go1.24.3; darwin; arm64)
-Content-Length: 166
+Content-Length: 312
 Accept-Encoding: identity
-Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=78c0c99101d98670c8d64db1047065fec6c2f1c9fd54ccd55c732d1e9d028559
+Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=a7eb61740c00cbef25797adb2eafb2bf99a4e09a4802568c499dc9b1ed49ca5b
 Content-Type: application/x-amz-json-1.0
-X-Amz-Date: 20251003T124431Z
-X-Amz-Target: DynamoDB_20120810.DeleteItem
+X-Amz-Date: 20251003T173031Z
+X-Amz-Target: DynamoDB_20120810.CreateTable
 
-{"Key":{"pk":{"S":"USER_CONTENT#user_123"},"sk":{"S":"USER_CONTENT#e028d2a4-05a7-46b5-98fe-f5dcbddb4939"}},"ReturnValues":"ALL_OLD","TableName":"learning_agent_data"}
+{"AttributeDefinitions":[{"AttributeName":"pk","AttributeType":"S"},{"AttributeName":"sk","AttributeType":"S"}],"KeySchema":[{"AttributeName":"pk","KeyType":"HASH"},{"AttributeName":"sk","KeyType":"RANGE"}],"ProvisionedThroughput":{"ReadCapacityUnits":5,"WriteCapacityUnits":5},"TableName":"learning_agent_data"}
 -----------------------------------------------------
-2025/10/03 18:14:31 DEBUG: Response dynamodb/DeleteItem Details:
----[ RESPONSE ]--------------------------------------
-HTTP/1.1 200 OK
-Content-Length: 597
+2025/10/03 23:00:31 DEBUG: Send Request dynamodb/CreateTable failed, attempt 6/10, error RequestError: send request failed
+caused by: Post "http://localhost:8000/": dial tcp 127.0.0.1:8000: connect: connection refused
+2025/10/03 23:00:36 DEBUG: Retrying Request dynamodb/CreateTable, attempt 7
+2025/10/03 23:00:36 DEBUG: Request dynamodb/CreateTable Details:
+---[ REQUEST POST-SIGN ]-----------------------------
+POST / HTTP/1.1
+Host: localhost:8000
+User-Agent: aws-sdk-go/1.55.8 (go1.24.3; darwin; arm64)
+Content-Length: 312
+Accept-Encoding: identity
+Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=937f0696294de203e7269c80c0a50d5e6eb3a3178d52b1bf65f524b11be496a3
 Content-Type: application/x-amz-json-1.0
-Date: Fri, 03 Oct 2025 12:44:31 GMT
-Server: Jetty(12.0.8)
-X-Amz-Crc32: 2852790100
-X-Amzn-Requestid: 475b3553-92c6-48ed-aa91-29851525dff0
+X-Amz-Date: 20251003T173036Z
+X-Amz-Target: DynamoDB_20120810.CreateTable
 
-
+{"AttributeDefinitions":[{"AttributeName":"pk","AttributeType":"S"},{"AttributeName":"sk","AttributeType":"S"}],"KeySchema":[{"AttributeName":"pk","KeyType":"HASH"},{"AttributeName":"sk","KeyType":"RANGE"}],"ProvisionedThroughput":{"ReadCapacityUnits":5,"WriteCapacityUnits":5},"TableName":"learning_agent_data"}
 -----------------------------------------------------
-2025/10/03 18:14:31 {"Attributes":{"estimated_read_time":{"N":"1"},"metadata":{"NULL":true},"created_at":{"S":"2025-10-03T12:42:44.059966Z"},"source":{"S":"manual_input"},"body":{"S":"Test body"},"title":{"S":"Test"},"tags":{"L":[{"S":"tag1"}]},"word_count":{"N":"2"},"entity_type":{"S":"USER_CONTENT"},"content_type":{"S":"text"},"updated_at":{"S":"2025-10-03T12:42:44.059966Z"},"user_id":{"S":"user_123"},"sk":{"S":"USER_CONTENT#e028d2a4-05a7-46b5-98fe-f5dcbddb4939"},"vector_id":{"S":"vec_9e6d428145fa"},"id":{"S":"e028d2a4-05a7-46b5-98fe-f5dcbddb4939"},"pk":{"S":"USER_CONTENT#user_123"},"category":{"S":"test"}}}
-ContentRepository.Delete: DeleteItem succeeded, old item: map[body:{
-  S: "Test body"
-} category:{
-  S: "test"
-} content_type:{
-  S: "text"
-} created_at:{
-  S: "2025-10-03T12:42:44.059966Z"
-} entity_type:{
-  S: "USER_CONTENT"
-} estimated_read_time:{
-  N: "1"
-} id:{
-  S: "e028d2a4-05a7-46b5-98fe-f5dcbddb4939"
-} metadata:{
-  NULL: true
-} pk:{
-  S: "USER_CONTENT#user_123"
-} sk:{
-  S: "USER_CONTENT#e028d2a4-05a7-46b5-98fe-f5dcbddb4939"
-} source:{
-  S: "manual_input"
-} tags:{
-  L: [{
-      S: "tag1"
-    }]
-} title:{
-  S: "Test"
-} updated_at:{
-  S: "2025-10-03T12:42:44.059966Z"
-} user_id:{
-  S: "user_123"
-} vector_id:{
-  S: "vec_9e6d428145fa"
-} word_count:{
-  N: "2"
-}]
-ContentRepository.Delete: Deletion verified
-Service.DeleteContent: Successfully deleted content e028d2a4-05a7-46b5-98fe-f5dcbddb4939
-2025/10/03 18:14:31 DeleteContent: Successfully deleted content e028d2a4-05a7-46b5-98fe-f5dcbddb4939
-127.0.0.1 - [Fri, 03 Oct 2025 18:14:31 IST] "DELETE /api/v1/content/e028d2a4-05a7-46b5-98fe-f5dcbddb4939?user_id=user_123 HTTP/1.1 200 21.253709ms "curl/8.9.1" "
-[GIN] 2025/10/03 - 18:14:31 | 200 |   21.276167ms |       127.0.0.1 | DELETE   "/api/v1/content/e028d2a4-05a7-46b5-98fe-f5dcbddb4939?user_id=user_123"
-signal: killed
+2025/10/03 23:00:36 DEBUG: Send Request dynamodb/CreateTable failed, attempt 7/10, error RequestError: send request failed
+caused by: Post "http://localhost:8000/": dial tcp 127.0.0.1:8000: connect: connection refused
+2025/10/03 23:00:46 DEBUG: Retrying Request dynamodb/CreateTable, attempt 8
+2025/10/03 23:00:46 DEBUG: Request dynamodb/CreateTable Details:
+---[ REQUEST POST-SIGN ]-----------------------------
+POST / HTTP/1.1
+Host: localhost:8000
+User-Agent: aws-sdk-go/1.55.8 (go1.24.3; darwin; arm64)
+Content-Length: 312
+Accept-Encoding: identity
+Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=aa618a0ddf0fc9150ba6a113c073a473b9421fb15c84bb9e5df736d75df7dd7b
+Content-Type: application/x-amz-json-1.0
+X-Amz-Date: 20251003T173046Z
+X-Amz-Target: DynamoDB_20120810.CreateTable
+
+{"AttributeDefinitions":[{"AttributeName":"pk","AttributeType":"S"},{"AttributeName":"sk","AttributeType":"S"}],"KeySchema":[{"AttributeName":"pk","KeyType":"HASH"},{"AttributeName":"sk","KeyType":"RANGE"}],"ProvisionedThroughput":{"ReadCapacityUnits":5,"WriteCapacityUnits":5},"TableName":"learning_agent_data"}
+-----------------------------------------------------
+2025/10/03 23:00:46 DEBUG: Send Request dynamodb/CreateTable failed, attempt 8/10, error RequestError: send request failed
+caused by: Post "http://localhost:8000/": dial tcp 127.0.0.1:8000: connect: connection refused
+2025/10/03 23:00:58 DEBUG: Retrying Request dynamodb/CreateTable, attempt 9
+2025/10/03 23:00:58 DEBUG: Request dynamodb/CreateTable Details:
+---[ REQUEST POST-SIGN ]-----------------------------
+POST / HTTP/1.1
+Host: localhost:8000
+User-Agent: aws-sdk-go/1.55.8 (go1.24.3; darwin; arm64)
+Content-Length: 312
+Accept-Encoding: identity
+Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=3ac496c7aa9c3f9792ed72592ab5a6b4b658b7d485ce887af9559d06731e2d8e
+Content-Type: application/x-amz-json-1.0
+X-Amz-Date: 20251003T173058Z
+X-Amz-Target: DynamoDB_20120810.CreateTable
+
+{"AttributeDefinitions":[{"AttributeName":"pk","AttributeType":"S"},{"AttributeName":"sk","AttributeType":"S"}],"KeySchema":[{"AttributeName":"pk","KeyType":"HASH"},{"AttributeName":"sk","KeyType":"RANGE"}],"ProvisionedThroughput":{"ReadCapacityUnits":5,"WriteCapacityUnits":5},"TableName":"learning_agent_data"}
+-----------------------------------------------------
+2025/10/03 23:00:58 DEBUG: Send Request dynamodb/CreateTable failed, attempt 9/10, error RequestError: send request failed
+caused by: Post "http://localhost:8000/": dial tcp 127.0.0.1:8000: connect: connection refused
+2025/10/03 23:01:37 DEBUG: Retrying Request dynamodb/CreateTable, attempt 10
+2025/10/03 23:01:37 DEBUG: Request dynamodb/CreateTable Details:
+---[ REQUEST POST-SIGN ]-----------------------------
+POST / HTTP/1.1
+Host: localhost:8000
+User-Agent: aws-sdk-go/1.55.8 (go1.24.3; darwin; arm64)
+Content-Length: 312
+Accept-Encoding: identity
+Authorization: AWS4-HMAC-SHA256 Credential=fake/20251003/us-west-2/dynamodb/aws4_request, SignedHeaders=accept-encoding;content-length;content-type;host;x-amz-date;x-amz-target, Signature=22f04d0a01c4fd12aa906625fa879729e45c3108e0eaff3c90604b85df4cd7fa
+Content-Type: application/x-amz-json-1.0
+X-Amz-Date: 20251003T173137Z
+X-Amz-Target: DynamoDB_20120810.CreateTable
+
+{"AttributeDefinitions":[{"AttributeName":"pk","AttributeType":"S"},{"AttributeName":"sk","AttributeType":"S"}],"KeySchema":[{"AttributeName":"pk","KeyType":"HASH"},{"AttributeName":"sk","KeyType":"RANGE"}],"ProvisionedThroughput":{"ReadCapacityUnits":5,"WriteCapacityUnits":5},"TableName":"learning_agent_data"}
+-----------------------------------------------------
+2025/10/03 23:01:37 DEBUG: Send Request dynamodb/CreateTable failed, attempt 10/10, error RequestError: send request failed
+caused by: Post "http://localhost:8000/": dial tcp 127.0.0.1:8000: connect: connection refused
+2025/10/03 23:01:37 Failed to create tables: failed to create table: RequestError: send request failed
+caused by: Post "http://localhost:8000/": dial tcp 127.0.0.1:8000: connect: connection refused
+exit status 1
