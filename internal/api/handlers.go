@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"self-learning-agent/internal/category"
 	"self-learning-agent/internal/content"
 	"self-learning-agent/internal/quiz"
 	"self-learning-agent/internal/revision"
@@ -20,15 +21,17 @@ type Handler struct {
 	contentService  *content.Service
 	quizService     *quiz.Service
 	revisionService *revision.Service
+	categoryService *category.Service
 }
 
 // NewHandler creates a new API handler instance
-func NewHandler(cfg *config.Config, contentService *content.Service, quizService *quiz.Service, revisionService *revision.Service) *Handler {
+func NewHandler(cfg *config.Config, contentService *content.Service, quizService *quiz.Service, revisionService *revision.Service, categoryService *category.Service) *Handler {
 	return &Handler{
 		config:          cfg,
 		contentService:  contentService,
 		quizService:     quizService,
 		revisionService: revisionService,
+		categoryService: categoryService,
 	}
 }
 
@@ -74,6 +77,15 @@ func SetupRoutes(router *gin.Engine, handler *Handler) {
 		quizAPI.GET("/upcoming", handler.GetUpcomingQuizzes)
 		quizAPI.GET("/completed", handler.GetCompletedQuizzes)
 		quizAPI.POST("/generate", handler.GenerateQuizOnDemand)
+	}
+
+	// Category routes
+	categories := api.Group("/categories")
+	{
+		categories.GET("", handler.GetCategories)
+		categories.POST("", handler.CreateCategory)
+		categories.GET("/stats", handler.GetCategoryStats)
+		categories.GET("/:category/content", handler.GetContentByCategory)
 	}
 
 	// Analytics routes

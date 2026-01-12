@@ -66,6 +66,14 @@ const CATEGORIES = [
     { value: 'reference', label: 'Reference' },
     { value: 'project', label: 'Project Notes' },
     { value: 'research', label: 'Research' },
+    { value: 'science', label: 'Science' },
+    { value: 'technology', label: 'Technology' },
+    { value: 'mathematics', label: 'Mathematics' },
+    { value: 'history', label: 'History' },
+    { value: 'language', label: 'Language & Literature' },
+    { value: 'business', label: 'Business & Finance' },
+    { value: 'health', label: 'Health & Wellness' },
+    { value: 'arts', label: 'Arts & Culture' },
     { value: 'other', label: 'Other' }
 ];
 

@@ -6,7 +6,8 @@ A sophisticated learning and revision system that transforms daily content intak
 
 ### Core Capabilities
 - **Content Intake**: Upload/provide learning materials (text, PDFs, notes, links)
-- **Smart Categorization**: Automatic tagging by subject, topic, and subtopic
+- **Smart Categorization**: Automatic tagging by subject, topic, and subtopic with 15+ predefined categories
+- **Custom Categories**: Create and manage personal categories with color coding and icons  
 - **Spaced Repetition**: Personalized revision scheduling for maximum retention
 - **Active Recall**: Quizzes, flashcards, and summarization prompts
 - **Progress Tracking**: Learning analytics and retention visualization

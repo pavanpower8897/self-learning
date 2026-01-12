@@ -13,50 +13,164 @@
         
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #f5f7fa;
             min-height: 100vh;
             color: #333;
+            margin: 0;
+            display: flex;
         }
         
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
+        .app-container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
         }
-        
-        .header {
-            text-align: center;
+
+        .sidebar {
+            width: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            margin-bottom: 40px;
+            padding: 20px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 0;
+            padding: 20px;
+            padding-top: 70px;
+            background: #f5f7fa;
+            transition: margin-left 0.3s ease;
+        }
+
+        .main-content.sidebar-open {
+            margin-left: 300px;
+        }
+
+        .sidebar-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 999;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .sidebar-toggle.open {
+            left: 320px;
+        }
+
+        .container {
+            max-width: none;
+            margin: 0;
+            padding: 0;
         }
         
-        .header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
         }
         
-        .header p {
-            font-size: 1.2em;
+        .sidebar-header h1 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-header p {
+            font-size: 0.9em;
             opacity: 0.9;
+        }
+
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .main-header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            margin-top: -50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main-header h1 {
+            font-size: 1.8em;
+            color: #333;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
         }
         
         .dashboard {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
         }
         
+        .sidebar-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-card h4 {
+            margin-bottom: 10px;
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
         .card {
             background: white;
             border-radius: 15px;
             padding: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
         
         .card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.12);
         }
         
         .card h3 {
@@ -378,11 +492,92 @@
         .content-item {
             cursor: pointer;
             transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
         }
 
         .content-item:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(0,0,0,0.15) !important;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.12) !important;
+        }
+
+        .content-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 8px;
+        }
+
+        .content-item-title {
+            font-weight: 600;
+            font-size: 1em;
+            color: #333;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .content-item-category {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .content-item-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        .content-item-preview {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.4;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            margin: 0;
+        }
+
+        .content-actions {
+            display: flex;
+            gap: 8px;
+            opacity: 1;
+            transition: opacity 0.2s ease;
+        }
+
+        .content-actions button {
+            padding: 4px 8px;
+            font-size: 0.8em;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .edit-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
         }
 
         .content-actions button:hover {
@@ -416,31 +611,188 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            z-index: 1000;
-            overflow-y: auto;
+            background: #f8f9fa;
+            z-index: 1100;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
-        .inline-edit-header {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
+        .edit-top-header {
+            background: white;
+            padding: 15px 30px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 70px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .edit-back-btn {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .edit-back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(240, 87, 108, 0.3);
+        }
+
+        .edit-header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .edit-save-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2) !important;
+            color: white !important;
+            border: none !important;
+            padding: 10px 20px !important;
+            border-radius: 8px !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+        }
+
+        .edit-main-layout {
+            flex: 1;
+            display: flex;
+            overflow: visible;
+            height: calc(100vh - 70px);
+        }
+
+        .edit-content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            margin: 20px;
+            margin-right: 10px;
+            border-radius: 8px;
+            overflow: visible;
+            height: 100%;
+        }
+
+        .edit-content-main {
+            flex: 1;
+            padding: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 140px);
+        }
+
+        .edit-sidebar-right {
+            width: 320px;
+            background: white;
             padding: 20px;
+            margin: 20px 20px 20px 10px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            overflow-y: auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .edit-sidebar-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .edit-sidebar-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .edit-sidebar-section h3 {
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 15px;
             display: flex;
             align-items: center;
-            gap: 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            gap: 8px;
+            font-weight: 600;
         }
 
-        .inline-edit-header h2 {
-            color: white;
-            margin: 0;
-            flex-grow: 1;
+        .edit-sidebar-right .form-group {
+            margin-bottom: 15px;
         }
 
-        .inline-edit-content {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 30px 20px;
+        .edit-sidebar-right .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9em;
+        }
+
+        .edit-sidebar-right .form-group input,
+        .edit-sidebar-right .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .edit-sidebar-right .form-group input:focus,
+        .edit-sidebar-right .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .auto-save-status {
+            text-align: center;
+            font-size: 0.9em;
+            color: #28a745;
+            font-weight: 500;
+        }
+
+        /* Inline Editor Specific Toolbar Styling */
+        .edit-content-area .editor-toolbar {
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            padding: 20px 30px 15px 30px;
+            margin-top: 0;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .edit-content-area .enhanced-editor {
+            border-top: none !important;
+            overflow-y: auto;
+            max-height: none;
+            min-height: 150vh !important;
+            height: auto !important;
+        }
+
+        .edit-content-area .content-editor {
+            height: 100% !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .edit-content-area .editor-content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
         }
 
         .content-type-selector {
@@ -584,8 +936,186 @@
 
         .form-group textarea {
             resize: vertical;
-            min-height: 200px;
+            min-height: 400px;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+
+        .content-editor {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .editor-toolbar {
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .toolbar-group {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .toolbar-separator {
+            width: 1px;
+            height: 24px;
+            background: #dee2e6;
+            margin: 0 8px;
+        }
+
+        .toolbar-btn {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .toolbar-btn:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+
+        .toolbar-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .color-picker {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .editor-content {
+            padding: 25px 30px;
+        }
+
+        .enhanced-editor {
+            width: 100%;
+            min-height: 500px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            line-height: 1.6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+            cursor: text;
+            white-space: pre-wrap;
+            overflow-y: auto;
+            padding: 0;
+        }
+
+        .enhanced-editor:focus {
+            outline: none;
+        }
+
+        /* Placeholder styling */
+        .enhanced-editor:empty::before {
+            content: attr(data-placeholder);
+            color: #999;
+            font-style: italic;
+        }
+
+        /* Live formatting styles */
+        .enhanced-editor h1 {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 16px 0 8px 0;
+            color: #333;
+            line-height: 1.3;
+        }
+
+        .enhanced-editor h2 {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 14px 0 7px 0;
+            color: #333;
+            line-height: 1.3;
+        }
+
+        .enhanced-editor h3 {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 12px 0 6px 0;
+            color: #333;
+            line-height: 1.3;
+        }
+
+        .enhanced-editor ul {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+
+        .enhanced-editor ol {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+
+        .enhanced-editor li {
+            margin: 2px 0;
+        }
+
+        .enhanced-editor blockquote {
+            border-left: 4px solid #667eea;
+            margin: 8px 0;
+            padding: 8px 16px;
+            background-color: #f8f9ff;
+            font-style: italic;
+        }
+
+        .enhanced-editor code {
+            background-color: #f8f9fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .enhanced-editor mark {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+
+        .enhanced-editor strong {
+            font-weight: bold;
+        }
+
+        .enhanced-editor em {
+            font-style: italic;
+        }
+
+        .enhanced-editor u {
+            text-decoration: underline;
+        }
+
+        .format-preview {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+            min-height: 200px;
         }
 
         .editor-actions {
@@ -814,140 +1344,236 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🧠 AI Learning Agent</h1>
-            <p>Your intelligent companion for personalized learning and retention</p>
-        </div>
+    <div class="app-container">
+        <!-- Sidebar Toggle Button -->
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+            ☰
+        </button>
         
-        <!-- Dashboard Overview -->
-        <div class="dashboard">
-            <div class="card">
+        <!-- Left Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1>🧠 AI Learning Agent</h1>
+                <p>Your intelligent learning companion</p>
+            </div>
+            
+            <!-- Learning Progress -->
+            <div class="sidebar-section">
                 <h3>📊 Learning Progress</h3>
-                <div class="stat">
-                    <span>Total Content Items</span>
-                    <span class="stat-value">0</span>
+                <div class="sidebar-card">
+                    <div class="stat">
+                        <span>Total Content Items</span>
+                        <span class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span>Items Mastered</span>
+                        <span class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span>Current Streak</span>
+                        <span class="stat-value">0 days</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <small>Overall Completion: 0%</small>
                 </div>
-                <div class="stat">
-                    <span>Items Mastered</span>
-                    <span class="stat-value">0</span>
-                </div>
-                <div class="stat">
-                    <span>Current Streak</span>
-                    <span class="stat-value">0 days</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill" style="width: 0%"></div>
-                </div>
-                <small>Overall Completion: 0%</small>
             </div>
             
-            <div class="card">
+            <!-- Today's Goals -->
+            <div class="sidebar-section">
                 <h3>🎯 Today's Goals</h3>
-                <div class="stat">
-                    <span>Due for Review</span>
-                    <span class="stat-value">0</span>
-                </div>
-                <div class="stat">
-                    <span>Study Time Goal</span>
-                    <span class="stat-value">30 mins</span>
-                </div>
-                <div class="stat">
-                    <span>New Content</span>
-                    <span class="stat-value">0</span>
+                <div class="sidebar-card">
+                    <div class="stat">
+                        <span>Due for Review</span>
+                        <span class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span>Study Time Goal</span>
+                        <span class="stat-value">30 mins</span>
+                    </div>
+                    <div class="stat">
+                        <span>New Content</span>
+                        <span class="stat-value">0</span>
+                    </div>
                 </div>
             </div>
             
-            <div class="card">
+            <!-- Performance Metrics -->
+            <div class="sidebar-section">
                 <h3>📈 Performance Metrics</h3>
-                <div class="stat">
-                    <span>Average Score</span>
-                    <span class="stat-value">0%</span>
-                </div>
-                <div class="stat">
-                    <span>Retention Rate</span>
-                    <span class="stat-value">0%</span>
-                </div>
-                <div class="stat">
-                    <span>Study Sessions</span>
-                    <span class="stat-value">0</span>
+                <div class="sidebar-card">
+                    <div class="stat">
+                        <span>Average Score</span>
+                        <span class="stat-value">0%</span>
+                    </div>
+                    <div class="stat">
+                        <span>Retention Rate</span>
+                        <span class="stat-value">0%</span>
+                    </div>
+                    <div class="stat">
+                        <span>Study Sessions</span>
+                        <span class="stat-value">0</span>
+                    </div>
                 </div>
             </div>
         </div>
-        
-        <!-- Quick Actions -->
-        <div class="action-panel">
-            <h3>⚡ Quick Actions</h3>
-            <div class="action-buttons">
-                <button class="btn" onclick="startRevision()">📝 Start Revision</button>
-                <button class="btn" onclick="takeQuiz()">🧩 Take Quiz</button>
-                <button class="btn btn-secondary" onclick="openNewContentEditor()">➕ New Content</button>
-                <button class="btn btn-secondary" onclick="viewAnalytics()">📊 View Analytics</button>
+
+        <!-- Main Content Area -->
+        <div class="main-content" id="mainContent">
+            <div class="main-header">
+                <h1>📚 Content Library</h1>
+                <div class="header-actions">
+                    <button class="btn" onclick="openNewContentEditor()">➕ New Content</button>
+                    <button class="btn btn-secondary" onclick="startRevision()">📝 Start Review</button>
+                    <button class="btn btn-secondary" onclick="takeQuiz()">🧩 Take Quiz</button>
+                </div>
             </div>
-        </div>
         
-        <!-- Content Management -->
+        <!-- Content Management with Tabs -->
         <div class="tab-container">
             <div class="tabs">
-                <div class="tab active" onclick="showTab('upload', event)">Upload Content</div>
-                <div class="tab" onclick="showTab('library', event)">Content Library</div>
+                <div class="tab active" onclick="showTab('library', event)">� Content Library</div>
+                <div class="tab" onclick="showTab('upload', event)">➕ Add Content</div>
                 <div class="tab" onclick="showTab('revision', event)">🔄 Review & Practice</div>
                 <div class="tab" onclick="showTab('activity', event)">Recent Activity</div>
             </div>
             
-            <div id="upload-tab" class="tab-content active">
-                <div class="content-upload">
-                    <h3>📚 Add New Learning Content</h3>
-                    <form id="contentForm">
-                        <div class="upload-area" onclick="document.getElementById('fileInput').click()">
-                            <input type="file" id="fileInput" accept=".txt,.pdf,.docx" style="display: none;" onchange="handleFileSelect()">
-                            <p>📁 Click to upload files or drag and drop</p>
-                            <small>Supports: Text, PDF, Word documents</small>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="title">Content Title</label>
-                            <input type="text" id="title" placeholder="Enter a title for your content">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="category">Category</label>
-                            <select id="category">
-                                <option value="General">General</option>
-                                <option value="Science">Science</option>
-                                <option value="Technology">Technology</option>
-                                <option value="History">History</option>
-                                <option value="Mathematics">Mathematics</option>
-                                <option value="Language">Language</option>
-                                <option value="Business">Business</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="tags">Tags (comma-separated)</label>
-                            <input type="text" id="tags" placeholder="e.g., important, exam, fundamentals">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="content">Content Text</label>
-                            <textarea id="content" rows="8" placeholder="Paste your content here or upload a file"></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn" style="width: 100%;">💾 Save Content</button>
-                    </form>
-                </div>
-            </div>
-            
-            <div id="library-tab" class="tab-content">
-                <div class="recent-activity">
-                    <h3>📚 Content Library</h3>
+            <!-- Content Library Tab (Default) -->
+            <div id="library-tab" class="tab-content active">
+                <div class="card">
+                    <h3>📚 Your Learning Library</h3>
                     <div id="contentList">
                         <p style="text-align: center; color: #666; padding: 40px;">
-                            No content added yet. Upload your first learning material!
+                            No content added yet. Click "Add Content" to upload your first learning material!
                         </p>
                     </div>
                 </div>
             </div>
+            
+            <div id="upload-tab" class="tab-content">
+                <div class="card">
+                    <h3>📚 Add New Learning Content</h3>
+                    
+                    <!-- File Upload Area -->
+                    <div class="upload-area" onclick="document.getElementById('fileInput').click()" style="margin-bottom: 25px;">
+                        <input type="file" id="fileInput" accept=".txt,.pdf,.docx" style="display: none;" onchange="handleFileSelect()">
+                        <p>📁 Click to upload files or drag and drop</p>
+                        <small>Supports: Text, PDF, Word documents</small>
+                    </div>
+
+                    <form id="contentForm">
+                        <!-- Basic Info Row -->
+                        <div class="form-row" style="margin-bottom: 25px;">
+                            <div class="form-group">
+                                <label for="title">Content Title</label>
+                                <input type="text" id="title" placeholder="Enter a descriptive title for your content">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                <select id="category">
+                                    <option value="General">General</option>
+                                    <option value="Science">Science</option>
+                                    <option value="Technology">Technology</option>
+                                    <option value="History">History</option>
+                                    <option value="Mathematics">Mathematics</option>
+                                    <option value="Language">Language</option>
+                                    <option value="Business">Business</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 25px;">
+                            <label for="tags">Tags (comma-separated)</label>
+                            <input type="text" id="tags" placeholder="e.g., important, exam, fundamentals, chapter-1">
+                        </div>
+                        
+                        <!-- Enhanced Content Editor -->
+                        <div class="form-group">
+                            <label for="content">Content Text</label>
+                            <div class="content-editor">
+                                <div class="editor-toolbar">
+                                    <div class="toolbar-group">
+                                        <button type="button" class="toolbar-btn" onclick="formatText('bold')" title="Bold (Ctrl+B)">
+                                            <strong>B</strong>
+                                        </button>
+                                        <button type="button" class="toolbar-btn" onclick="formatText('italic')" title="Italic (Ctrl+I)">
+                                            <em>I</em>
+                                        </button>
+                                        <button type="button" class="toolbar-btn" onclick="formatText('underline')" title="Underline (Ctrl+U)">
+                                            <u>U</u>
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="toolbar-separator"></div>
+                                    
+                                    <div class="toolbar-group">
+                                        <button type="button" class="toolbar-btn" onclick="formatText('alignLeft')" title="Align Left">
+                                            ← Left
+                                        </button>
+                                        <button type="button" class="toolbar-btn" onclick="formatText('alignCenter')" title="Center Align">
+                                            ↔ Center
+                                        </button>
+                                        <button type="button" class="toolbar-btn" onclick="formatText('alignRight')" title="Align Right">
+                                            → Right
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="toolbar-separator"></div>
+                                    
+                                    <div class="toolbar-group">
+                                        <button type="button" class="toolbar-btn" onclick="formatText('h1')" title="Heading 1">H1</button>
+                                        <button type="button" class="toolbar-btn" onclick="formatText('h2')" title="Heading 2">H2</button>
+                                        <button type="button" class="toolbar-btn" onclick="formatText('h3')" title="Heading 3">H3</button>
+                                    </div>
+                                    
+                                    <div class="toolbar-separator"></div>
+                                    
+                                    <div class="toolbar-group">
+                                        <button type="button" class="toolbar-btn" onclick="formatText('bulletList')" title="Bullet Points">
+                                            • List
+                                        </button>
+                                        <button type="button" class="toolbar-btn" onclick="formatText('numberList')" title="Numbered List">
+                                            1. List
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="toolbar-separator"></div>
+                                    
+                                    <div class="toolbar-group">
+                                        <button type="button" class="toolbar-btn" onclick="formatText('highlight')" title="Highlight">
+                                            🔍 Highlight
+                                        </button>
+                                        <input type="color" class="color-picker" value="#ffff00" onchange="setHighlightColor(this.value)" title="Highlight Color">
+                                    </div>
+                                    
+                                    <div class="toolbar-separator"></div>
+                                    
+                                    <div class="toolbar-group">
+                                        <button type="button" class="toolbar-btn" onclick="formatText('quote')" title="Quote">
+                                            " Quote
+                                        </button>
+                                        <button type="button" class="toolbar-btn" onclick="formatText('code')" title="Code">
+                                            &lt;/&gt; Code
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="editor-content">
+                                    <div id="content" class="enhanced-editor" contenteditable="true" data-placeholder="Start typing or paste your content here. Use the toolbar above for formatting options..."></div>
+                                    <textarea id="content-hidden" name="content" style="display: none;"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+
+                        
+                        <button type="submit" class="btn" style="width: 100%; padding: 15px; font-size: 1.1em;">💾 Save Content</button>
+                    </form>
+                </div>
+            </div>
+
             
             <div id="revision-tab" class="tab-content">
                 <div class="revision-container">
@@ -1034,94 +1660,109 @@
 
     <!-- Inline Edit Section -->
     <div id="inline-edit-section" class="inline-edit-container" style="display: none;">
-        <div class="inline-edit-header">
-            <button id="back-to-dashboard" class="btn btn-secondary">
-                ← Back to Dashboard
+        <!-- Top Header with Back and Save -->
+        <div class="edit-top-header">
+            <button id="back-to-dashboard" class="edit-back-btn">
+                ← Back
             </button>
-            <h2 id="edit-section-title">Edit Content</h2>
+            <div class="edit-header-actions">
+                <button type="button" id="preview-btn" class="btn btn-secondary">
+                    👁️ Preview
+                </button>
+                <button type="submit" form="inline-edit-form" class="btn edit-save-btn">
+                    💾 Save
+                </button>
+            </div>
         </div>
-        
-        <div class="inline-edit-content">
-            <form id="inline-edit-form">
-                <div class="content-type-selector">
-                    <h3>Content Type</h3>
-                    <div class="content-type-options">
-                        <label class="content-type-option">
-                            <input type="radio" name="contentType" value="note" checked>
-                            <div class="option-card">
-                                <span class="option-icon">📝</span>
-                                <span class="option-label">Note</span>
-                                <small>Quick thoughts & ideas</small>
+
+        <div class="edit-main-layout">
+            <!-- Left Content Area -->
+            <div class="edit-content-area">
+                <div class="edit-content-main">
+                    <div class="content-editor" style="height: 100%; border-radius: 8px; border: 1px solid #e9ecef;">
+                        <div class="editor-toolbar">
+                            <div class="toolbar-group">
+                                <button type="button" class="toolbar-btn" onclick="formatInlineText('bold')" title="Bold (Ctrl+B)">
+                                    <strong>B</strong>
+                                </button>
+                                <button type="button" class="toolbar-btn" onclick="formatInlineText('italic')" title="Italic (Ctrl+I)">
+                                    <em>I</em>
+                                </button>
+                                <button type="button" class="toolbar-btn" onclick="formatInlineText('underline')" title="Underline (Ctrl+U)">
+                                    <u>U</u>
+                                </button>
                             </div>
-                        </label>
-                        <label class="content-type-option">
-                            <input type="radio" name="contentType" value="article">
-                            <div class="option-card">
-                                <span class="option-icon">📄</span>
-                                <span class="option-label">Article</span>
-                                <small>Long-form content</small>
+                            
+                            <div class="toolbar-separator"></div>
+                            
+                            <div class="toolbar-group">
+                                <button type="button" class="toolbar-btn" onclick="formatInlineText('alignLeft')" title="Align Left">
+                                    ← Left
+                                </button>
+                                <button type="button" class="toolbar-btn" onclick="formatInlineText('alignCenter')" title="Center Align">
+                                    ↔ Center
+                                </button>
+                                <button type="button" class="toolbar-btn" onclick="formatInlineText('alignRight')" title="Align Right">
+                                    → Right
+                                </button>
                             </div>
-                        </label>
-                        <label class="content-type-option">
-                            <input type="radio" name="contentType" value="reference">
-                            <div class="option-card">
-                                <span class="option-icon">📚</span>
-                                <span class="option-label">Reference</span>
-                                <small>Structured information</small>
+                            
+                            <div class="toolbar-separator"></div>
+                            
+                            <div class="toolbar-group">
+                                <button type="button" class="toolbar-btn" onclick="formatInlineText('h1')" title="Heading 1">H1</button>
+                                <button type="button" class="toolbar-btn" onclick="formatInlineText('h2')" title="Heading 2">H2</button>
+                                <button type="button" class="toolbar-btn" onclick="formatInlineText('h3')" title="Heading 3">H3</button>
                             </div>
-                        </label>
-                        <label class="content-type-option">
-                            <input type="radio" name="contentType" value="code">
-                            <div class="option-card">
-                                <span class="option-icon">💻</span>
-                                <span class="option-label">Code</span>
-                                <small>Code snippets & examples</small>
+                            
+                            <div class="toolbar-separator"></div>
+                            
+                            <div class="toolbar-group">
+                                <button type="button" class="toolbar-btn" onclick="formatInlineText('bulletList')" title="Bullet Points">
+                                    • List
+                                </button>
+                                <button type="button" class="toolbar-btn" onclick="formatInlineText('numberList')" title="Numbered List">
+                                    1. List
+                                </button>
                             </div>
-                        </label>
+                            
+                            <div class="toolbar-separator"></div>
+                            
+                            <div class="toolbar-group">
+                                <button type="button" class="toolbar-btn" onclick="formatInlineText('highlight')" title="Highlight">
+                                    🔍 Highlight
+                                </button>
+                                <button type="button" class="toolbar-btn" onclick="formatInlineText('quote')" title="Quote">
+                                    " Quote
+                                </button>
+                                <button type="button" class="toolbar-btn" onclick="formatInlineText('code')" title="Code">
+                                    &lt;/&gt; Code
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="editor-content" style="flex: 1; display: flex; flex-direction: column;">
+                            <div id="inline-content" class="enhanced-editor" contenteditable="true" 
+                                 data-placeholder="Start typing your content here..."
+                                 style="padding: 30px; font-size: 16px; line-height: 1.6; border: none; outline: none; min-height: 150vh; width: 100%;"></div>
+                            <textarea id="inline-content-hidden" name="content" required style="display: none;"></textarea>
+                        </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="editor-toolbar">
-                    <button type="button" class="toolbar-btn" data-action="bold" title="Bold">
-                        <strong>B</strong>
-                    </button>
-                    <button type="button" class="toolbar-btn" data-action="italic" title="Italic">
-                        <em>I</em>
-                    </button>
-                    <button type="button" class="toolbar-btn" data-action="underline" title="Underline">
-                        <u>U</u>
-                    </button>
-                    <div class="toolbar-separator"></div>
-                    <button type="button" class="toolbar-btn" data-action="heading" title="Heading">
-                        H1
-                    </button>
-                    <button type="button" class="toolbar-btn" data-action="bulletList" title="Bullet List">
-                        •
-                    </button>
-                    <button type="button" class="toolbar-btn" data-action="numberedList" title="Numbered List">
-                        1.
-                    </button>
-                    <div class="toolbar-separator"></div>
-                    <button type="button" class="toolbar-btn" data-action="link" title="Add Link">
-                        🔗
-                    </button>
-                    <button type="button" class="toolbar-btn" data-action="code" title="Code">
-                        &lt;/&gt;
-                    </button>
-                </div>
+            <!-- Right Sidebar with Metadata -->
+            <div class="edit-sidebar-right">
+                <form id="inline-edit-form">
+                    <div class="edit-sidebar-section">
+                        <h3>📋 Content Details</h3>
+                        
+                        <div class="form-group">
+                            <label for="inline-title">Title *</label>
+                            <input type="text" id="inline-title" name="title" required 
+                                   placeholder="Enter content title...">
+                        </div>
 
-                <div class="form-sections">
-                    <div class="form-group">
-                        <label for="inline-title">Title *</label>
-                        <input type="text" id="inline-title" name="title" required placeholder="Enter content title...">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="inline-content">Content *</label>
-                        <textarea id="inline-content" name="content" required rows="12" placeholder="Start writing your content..."></textarea>
-                    </div>
-
-                    <div class="form-row">
                         <div class="form-group">
                             <label for="inline-category">Category</label>
                             <select id="inline-category" name="category">
@@ -1137,30 +1778,18 @@
 
                         <div class="form-group">
                             <label for="inline-tags">Tags</label>
-                            <input type="text" id="inline-tags" name="tags" placeholder="tag1, tag2, tag3">
+                            <input type="text" id="inline-tags" name="tags" 
+                                   placeholder="tag1, tag2, tag3">
                         </div>
                     </div>
-                </div>
 
-                <div class="editor-actions">
-                    <div class="action-left">
-                        <button type="button" id="preview-btn" class="btn btn-secondary">
-                            👁️ Preview
-                        </button>
-                        <span class="auto-save-status" id="auto-save-status">
+                    <div class="edit-sidebar-section">
+                        <div class="auto-save-status" id="auto-save-status">
                             💾 Auto-saved
-                        </span>
+                        </div>
                     </div>
-                    <div class="action-right">
-                        <button type="button" id="cancel-edit" class="btn btn-secondary">
-                            Cancel
-                        </button>
-                        <button type="submit" class="btn">
-                            💾 Save Content
-                        </button>
-                    </div>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
     </div>
 
@@ -1224,11 +1853,30 @@
         document.getElementById('contentForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             
+            // Update hidden textarea before submission
+            updateHiddenTextarea();
+            
+            const title = document.getElementById('title').value.trim();
+            const body = document.getElementById('content-hidden').value.trim();
+            
+            // Validate required fields
+            if (!title) {
+                alert('Please enter a title for your content.');
+                document.getElementById('title').focus();
+                return;
+            }
+            
+            if (!body) {
+                alert('Please enter some content in the editor.');
+                document.getElementById('content').focus();
+                return;
+            }
+            
             const formData = {
-                title: document.getElementById('title').value,
+                title: title,
                 category: document.getElementById('category').value,
                 tags: document.getElementById('tags').value.split(',').map(tag => tag.trim()),
-                body: document.getElementById('content').value
+                body: body
             };
             
             try {
@@ -1243,6 +1891,9 @@
                 if (response.ok) {
                     alert('Content saved successfully!');
                     document.getElementById('contentForm').reset();
+                    // Clear the contenteditable div manually
+                    document.getElementById('content').innerHTML = '';
+                    document.getElementById('content-hidden').value = '';
                     loadDashboardData(); // Refresh dashboard
                 } else {
                     alert('Error saving content. Please try again.');
@@ -1652,35 +2303,39 @@ ${preview}
             }
             
             contentList.innerHTML = contents.map(content => `
-                <div class="content-item" onclick="editContent('${content.id}')" data-content-id="${content.id}" style="background: white; border-radius: 10px; padding: 20px; margin-bottom: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); cursor: pointer; transition: all 0.3s ease;">
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
-                        <h4 style="color: #667eea; margin: 0; font-size: 1.1em;">${content.title}</h4>
-                        <span style="background: #f0f0f0; padding: 4px 8px; border-radius: 20px; font-size: 0.8em; color: #666;">
-                            ${content.category || 'General'}
-                        </span>
+                <div class="content-item" onclick="editContent('${content.id}')" data-content-id="${content.id}">
+                    <div class="content-item-header">
+                        <div style="flex: 1;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                                <h3 class="content-item-title">${content.title}</h3>
+                                ${content.tags && content.tags.length > 0 ? 
+                                    content.tags.map(tag => 
+                                        `<span style="background: #e9f2ff; color: #667eea; padding: 2px 8px; border-radius: 12px; font-size: 0.75em; font-weight: 500;">${tag}</span>`
+                                    ).join('') : ''
+                                }
+                            </div>
+                            <div style="font-size: 0.8em; color: #666; margin-bottom: 8px;">
+                                <span style="background: #f8f9fa; padding: 2px 8px; border-radius: 10px;">${content.category || 'General'}</span>
+                            </div>
+                        </div>
+                        <div class="content-actions" style="opacity: 1; display: flex; gap: 8px;">
+                            <button class="edit-btn" onclick="event.stopPropagation(); editContent('${content.id}')" title="Edit content" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 6px;">
+                                ✏️
+                            </button>
+                            <button class="delete-btn" onclick="event.stopPropagation(); deleteContent('${content.id}', '${content.title}')" title="Delete content" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 6px;">
+                                🗑️
+                            </button>
+                        </div>
                     </div>
-                    <p style="color: #555; margin: 10px 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap;">
-                        ${content.body.substring(0, 150)}${content.body.length > 150 ? '...' : ''}
+                    <p class="content-item-preview">
+                        ${content.body.substring(0, 120)}${content.body.length > 120 ? '...' : ''}
                     </p>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
-                        <div style="font-size: 0.9em; color: #888;">
+                    <div class="content-item-meta">
+                        <div style="font-size: 0.85em; color: #666;">
                             <span>📝 ${content.word_count || 0} words</span>
-                            <span style="margin-left: 15px;">⏱️ ${content.estimated_read_time || 1} min read</span>
-                            <span style="margin-left: 15px;">📅 ${new Date(content.created_at).toLocaleDateString()}</span>
+                            <span style="margin-left: 12px;">⏱️ ${content.estimated_read_time || 1} min</span>
+                            <span style="margin-left: 12px;">📅 ${new Date(content.created_at).toLocaleDateString()}</span>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            ${content.tags && content.tags.length > 0 ? content.tags.map(tag => 
-                                `<span style="background: #667eea; color: white; padding: 2px 8px; border-radius: 15px; font-size: 0.7em;">${tag}</span>`
-                            ).join('') : ''}
-                        </div>
-                    </div>
-                    <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
-                        <button onclick="event.stopPropagation(); editContent('${content.id}')" style="background: #4CAF50; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.8em; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: background 0.3s ease;">
-                            ✏️ Edit
-                        </button>
-                        <button onclick="event.stopPropagation(); deleteContent('${content.id}', '${content.title}')" style="background: #f44336; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.8em; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: background 0.3s ease;">
-                            🗑️ Delete
-                        </button>
                     </div>
                 </div>
             `).join('');
@@ -1843,7 +2498,8 @@ ${preview}
                 
                 // Populate the inline edit form with current values
                 document.getElementById('inline-title').value = content.title;
-                document.getElementById('inline-content').value = content.body;
+                document.getElementById('inline-content').innerHTML = markdownToHtml(content.body);
+                document.getElementById('inline-content-hidden').value = content.body;
                 document.getElementById('inline-category').value = content.category || 'General';
                 
                 // Handle tags - convert array to comma-separated string
@@ -1951,7 +2607,8 @@ ${preview}
             
             // Clear form for new content
             document.getElementById('inline-title').value = '';
-            document.getElementById('inline-content').value = '';
+            document.getElementById('inline-content').innerHTML = '';
+            document.getElementById('inline-content-hidden').value = '';
             document.getElementById('inline-category').value = 'General';
             document.getElementById('inline-tags').value = '';
             
@@ -1977,14 +2634,30 @@ ${preview}
         // Show/hide inline editor
         function showInlineEditor(show) {
             const inlineEditSection = document.getElementById('inline-edit-section');
+            const dashboardSidebar = document.getElementById('sidebar');
+            const sidebarToggle = document.querySelector('.sidebar-toggle');
+            
             if (show) {
-                inlineEditSection.style.display = 'block';
+                inlineEditSection.style.display = 'flex';
+                // Hide dashboard sidebar and toggle during edit mode
+                if (dashboardSidebar) dashboardSidebar.style.display = 'none';
+                if (sidebarToggle) sidebarToggle.style.display = 'none';
                 // Disable body scrolling
                 document.body.style.overflow = 'hidden';
             } else {
                 inlineEditSection.style.display = 'none';
+                // Show dashboard sidebar and toggle again
+                if (dashboardSidebar) dashboardSidebar.style.display = 'block';
+                if (sidebarToggle) sidebarToggle.style.display = 'block';
                 // Re-enable body scrolling
                 document.body.style.overflow = 'auto';
+                
+                // Clear the form when hiding
+                document.getElementById('inline-title').value = '';
+                document.getElementById('inline-content').innerHTML = '';
+                document.getElementById('inline-content-hidden').value = '';
+                document.getElementById('inline-category').value = 'General';
+                document.getElementById('inline-tags').value = '';
             }
         }
 
@@ -1992,23 +2665,9 @@ ${preview}
         function initInlineEditor() {
             // Back to dashboard button
             document.getElementById('back-to-dashboard').addEventListener('click', function() {
-                showInlineEditor(false);
-            });
-
-            // Cancel button
-            document.getElementById('cancel-edit').addEventListener('click', function() {
-                if (confirm('Are you sure you want to cancel? Any unsaved changes will be lost.')) {
+                if (confirm('Are you sure you want to go back? Any unsaved changes will be lost.')) {
                     showInlineEditor(false);
                 }
-            });
-
-            // Toolbar functionality
-            const toolbarBtns = document.querySelectorAll('.toolbar-btn');
-            toolbarBtns.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const action = this.getAttribute('data-action');
-                    handleToolbarAction(action);
-                });
             });
 
             // Preview button
@@ -2022,67 +2681,78 @@ ${preview}
                 handleInlineFormSubmit();
             });
 
-            // Auto-save functionality
+            // Auto-save functionality and inline editor events
             let autoSaveTimeout;
             const titleInput = document.getElementById('inline-title');
-            const contentTextarea = document.getElementById('inline-content');
+            const inlineContentEditor = document.getElementById('inline-content');
             
-            [titleInput, contentTextarea].forEach(element => {
-                element.addEventListener('input', function() {
+            // Input event for title
+            titleInput.addEventListener('input', function() {
+                clearTimeout(autoSaveTimeout);
+                document.getElementById('auto-save-status').textContent = '💾 Saving...';
+                
+                autoSaveTimeout = setTimeout(function() {
+                    document.getElementById('auto-save-status').textContent = '💾 Auto-saved';
+                }, 1000);
+            });
+
+            // Events for inline content editor
+            if (inlineContentEditor) {
+                // Update hidden textarea on input
+                inlineContentEditor.addEventListener('input', function() {
+                    updateInlineHiddenTextarea();
+                    
                     clearTimeout(autoSaveTimeout);
                     document.getElementById('auto-save-status').textContent = '💾 Saving...';
                     
                     autoSaveTimeout = setTimeout(function() {
-                        // Simulate auto-save
                         document.getElementById('auto-save-status').textContent = '💾 Auto-saved';
                     }, 1000);
                 });
-            });
+
+                // Add keyboard shortcuts for formatting
+                inlineContentEditor.addEventListener('keydown', function(e) {
+                    if (e.ctrlKey || e.metaKey) {
+                        switch(e.key.toLowerCase()) {
+                            case 'b':
+                                e.preventDefault();
+                                formatInlineText('bold');
+                                break;
+                            case 'i':
+                                e.preventDefault();
+                                formatInlineText('italic');
+                                break;
+                            case 'u':
+                                e.preventDefault();
+                                formatInlineText('underline');
+                                break;
+                            case '1':
+                                e.preventDefault();
+                                formatInlineText('h1');
+                                break;
+                            case '2':
+                                e.preventDefault();
+                                formatInlineText('h2');
+                                break;
+                            case '3':
+                                e.preventDefault();
+                                formatInlineText('h3');
+                                break;
+                        }
+                    }
+                });
+
+                // Handle paste to maintain formatting
+                inlineContentEditor.addEventListener('paste', function(e) {
+                    e.preventDefault();
+                    const text = (e.originalEvent || e).clipboardData.getData('text/plain');
+                    document.execCommand('insertText', false, text);
+                    updateInlineHiddenTextarea();
+                });
+            }
         }
 
-        // Handle toolbar actions
-        function handleToolbarAction(action) {
-            const textarea = document.getElementById('inline-content');
-            const start = textarea.selectionStart;
-            const end = textarea.selectionEnd;
-            const selectedText = textarea.value.substring(start, end);
-            
-            let replacement;
-            
-            switch(action) {
-                case 'bold':
-                    replacement = `**${selectedText || 'bold text'}**`;
-                    break;
-                case 'italic':
-                    replacement = `*${selectedText || 'italic text'}*`;
-                    break;
-                case 'underline':
-                    replacement = `<u>${selectedText || 'underlined text'}</u>`;
-                    break;
-                case 'heading':
-                    replacement = `# ${selectedText || 'Heading'}`;
-                    break;
-                case 'bulletList':
-                    replacement = `- ${selectedText || 'List item'}`;
-                    break;
-                case 'numberedList':
-                    replacement = `1. ${selectedText || 'List item'}`;
-                    break;
-                case 'link':
-                    const url = prompt('Enter URL:') || 'https://example.com';
-                    replacement = `[${selectedText || 'Link text'}](${url})`;
-                    break;
-                case 'code':
-                    replacement = `\`${selectedText || 'code'}\``;
-                    break;
-            }
-            
-            if (replacement) {
-                textarea.value = textarea.value.substring(0, start) + replacement + textarea.value.substring(end);
-                textarea.focus();
-                textarea.setSelectionRange(start, start + replacement.length);
-            }
-        }
+
 
         // Show preview modal
         function showPreview() {
@@ -2145,13 +2815,32 @@ ${preview}
             const mode = form.getAttribute('data-mode') || 'create';
             const contentId = form.getAttribute('data-content-id');
             
+            // Update hidden textarea before submission
+            updateInlineHiddenTextarea();
+            
+            const title = document.getElementById('inline-title').value.trim();
+            const body = document.getElementById('inline-content-hidden').value.trim();
+            
+            // Validate required fields
+            if (!title) {
+                alert('Please enter a title for your content.');
+                document.getElementById('inline-title').focus();
+                return;
+            }
+            
+            if (!body) {
+                alert('Please enter some content in the editor.');
+                document.getElementById('inline-content').focus();
+                return;
+            }
+            
             // Parse tags from comma-separated string to array
             const tagsString = document.getElementById('inline-tags').value;
             const tags = tagsString ? tagsString.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0) : [];
             
             const formData = {
-                title: document.getElementById('inline-title').value,
-                body: document.getElementById('inline-content').value,
+                title: title,
+                body: body,
                 category: document.getElementById('inline-category').value,
                 tags: tags,
                 user_id: 'user_123'
@@ -2295,5 +2984,662 @@ ${preview}
             </div>
         </div>
     </div>
+        </div>
+    </div>
+
+    <script>
+        // Rich text formatting functions for contenteditable
+        function formatText(action) {
+            const editor = document.getElementById('content');
+            editor.focus();
+            
+            switch(action) {
+                case 'bold':
+                    document.execCommand('bold', false, null);
+                    break;
+                case 'italic':
+                    document.execCommand('italic', false, null);
+                    break;
+                case 'underline':
+                    document.execCommand('underline', false, null);
+                    break;
+                case 'h1':
+                    document.execCommand('formatBlock', false, 'h1');
+                    break;
+                case 'h2':
+                    document.execCommand('formatBlock', false, 'h2');
+                    break;
+                case 'h3':
+                    document.execCommand('formatBlock', false, 'h3');
+                    break;
+                case 'bulletList':
+                    document.execCommand('insertUnorderedList', false, null);
+                    break;
+                case 'numberList':
+                    document.execCommand('insertOrderedList', false, null);
+                    break;
+                case 'highlight':
+                    formatHighlight();
+                    break;
+                case 'quote':
+                    formatBlockquote();
+                    break;
+                case 'code':
+                    formatInlineCode();
+                    break;
+                case 'alignLeft':
+                    document.execCommand('justifyLeft', false, null);
+                    break;
+                case 'alignCenter':
+                    document.execCommand('justifyCenter', false, null);
+                    break;
+                case 'alignRight':
+                    document.execCommand('justifyRight', false, null);
+                    break;
+            }
+            
+            // Update the hidden textarea for form submission
+            updateHiddenTextarea();
+        }
+
+        function formatBlockquote() {
+            const selection = window.getSelection();
+            if (selection.rangeCount > 0) {
+                const range = selection.getRangeAt(0);
+                const blockquote = document.createElement('blockquote');
+                
+                try {
+                    range.surroundContents(blockquote);
+                } catch (e) {
+                    // If selection spans multiple elements, extract and wrap
+                    blockquote.appendChild(range.extractContents());
+                    range.insertNode(blockquote);
+                }
+            }
+        }
+
+        function formatInlineCode() {
+            const selection = window.getSelection();
+            if (selection.rangeCount > 0) {
+                const range = selection.getRangeAt(0);
+                const code = document.createElement('code');
+                
+                try {
+                    range.surroundContents(code);
+                } catch (e) {
+                    code.appendChild(range.extractContents());
+                    range.insertNode(code);
+                }
+            }
+        }
+
+        function formatHighlight() {
+            const selection = window.getSelection();
+            if (selection.rangeCount > 0) {
+                const range = selection.getRangeAt(0);
+                const mark = document.createElement('mark');
+                mark.style.backgroundColor = '#fff3cd';
+                
+                try {
+                    range.surroundContents(mark);
+                } catch (e) {
+                    mark.appendChild(range.extractContents());
+                    range.insertNode(mark);
+                }
+            }
+        }
+
+        function setHighlightColor(color) {
+            // Store the highlight color for future use
+            window.currentHighlightColor = color;
+        }
+
+        function updateHiddenTextarea() {
+            const editor = document.getElementById('content');
+            const hiddenTextarea = document.getElementById('content-hidden');
+            
+            if (!editor || !hiddenTextarea) return;
+            
+            // Clone the editor content to avoid modifying the original
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = editor.innerHTML;
+            
+            // Handle completely empty content
+            const textContent = tempDiv.textContent || tempDiv.innerText || '';
+            if (!textContent.trim()) {
+                hiddenTextarea.value = '';
+                return;
+            }
+            
+            // Convert contenteditable HTML to clean text with markdown formatting
+            let content = processNode(tempDiv);
+            
+            // Clean up extra newlines and whitespace
+            content = content
+                .replace(/\n\s*\n\s*\n/g, '\n\n') // Remove triple+ newlines
+                .replace(/^\n+/, '') // Remove leading newlines
+                .replace(/\n+$/, '') // Remove trailing newlines
+                .trim();
+                
+            hiddenTextarea.value = content;
+        }
+
+        function processNode(node) {
+            let result = '';
+            
+            for (const child of node.childNodes) {
+                if (child.nodeType === Node.TEXT_NODE) {
+                    // Add text content directly
+                    result += child.textContent;
+                } else if (child.nodeType === Node.ELEMENT_NODE) {
+                    const tagName = child.tagName.toLowerCase();
+                    
+                    switch (tagName) {
+                        case 'h1':
+                            result += '# ' + child.textContent + '\n\n';
+                            break;
+                        case 'h2':
+                            result += '## ' + child.textContent + '\n\n';
+                            break;
+                        case 'h3':
+                            result += '### ' + child.textContent + '\n\n';
+                            break;
+                        case 'strong':
+                        case 'b':
+                            result += '**' + child.textContent + '**';
+                            break;
+                        case 'em':
+                        case 'i':
+                            result += '*' + child.textContent + '*';
+                            break;
+                        case 'u':
+                            result += '__' + child.textContent + '__';
+                            break;
+                        case 'mark':
+                            result += '==' + child.textContent + '==';
+                            break;
+                        case 'span':
+                            // Check if this is a highlight (background color)
+                            const style = child.getAttribute('style') || '';
+                            if (style.includes('background-color') || style.includes('background:')) {
+                                result += '==' + child.textContent + '==';
+                            } else {
+                                result += processNode(child);
+                            }
+                            break;
+                        case 'code':
+                            result += '`' + child.textContent + '`';
+                            break;
+                        case 'blockquote':
+                            result += '> ' + child.textContent + '\n\n';
+                            break;
+                        case 'ul':
+                            result += processListItems(child, '• ') + '\n';
+                            break;
+                        case 'ol':
+                            result += processListItems(child, null, true) + '\n';
+                            break;
+                        case 'br':
+                            result += '\n';
+                            break;
+                        case 'div':
+                        case 'p':
+                            // Process children and add line break after
+                            result += processNode(child) + '\n';
+                            break;
+                        default:
+                            // For other elements, just process their children
+                            result += processNode(child);
+                            break;
+                    }
+                }
+            }
+            
+            return result;
+        }
+
+        function processListItems(listElement, bulletPrefix = '• ', isNumbered = false) {
+            let result = '';
+            let counter = 1;
+            
+            for (const child of listElement.childNodes) {
+                if (child.nodeType === Node.ELEMENT_NODE && child.tagName.toLowerCase() === 'li') {
+                    if (isNumbered) {
+                        result += `${counter}. ${child.textContent}\n`;
+                        counter++;
+                    } else {
+                        result += `${bulletPrefix}${child.textContent}\n`;
+                    }
+                }
+            }
+            
+            return result;
+        }
+
+        // Sidebar toggle function
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            const toggleButton = document.querySelector('.sidebar-toggle');
+            
+            sidebar.classList.toggle('open');
+            mainContent.classList.toggle('sidebar-open');
+            toggleButton.classList.toggle('open');
+            
+            // Update button icon
+            if (sidebar.classList.contains('open')) {
+                toggleButton.innerHTML = '✕';
+            } else {
+                toggleButton.innerHTML = '☰';
+            }
+        }
+
+        // Update hidden textarea with editor content
+        function updateHiddenTextarea() {
+            const editor = document.getElementById('content');
+            const hiddenTextarea = document.getElementById('content-hidden');
+            
+            // Convert HTML to a more readable format for storage
+            let content = editor.innerHTML;
+            
+            // Convert HTML back to markdown-like syntax for storage
+            content = content
+                .replace(/<h1[^>]*>(.*?)<\/h1>/gi, '# $1\n')
+                .replace(/<h2[^>]*>(.*?)<\/h2>/gi, '## $1\n')
+                .replace(/<h3[^>]*>(.*?)<\/h3>/gi, '### $1\n')
+                .replace(/<strong[^>]*>(.*?)<\/strong>/gi, '**$1**')
+                .replace(/<b[^>]*>(.*?)<\/b>/gi, '**$1**')
+                .replace(/<em[^>]*>(.*?)<\/em>/gi, '*$1*')
+                .replace(/<i[^>]*>(.*?)<\/i>/gi, '*$1*')
+                .replace(/<u[^>]*>(.*?)<\/u>/gi, '__$1__')
+                .replace(/<code[^>]*>(.*?)<\/code>/gi, '`$1`')
+                .replace(/<mark[^>]*>(.*?)<\/mark>/gi, '==$1==')
+                .replace(/<blockquote[^>]*>(.*?)<\/blockquote>/gi, '> $1')
+                .replace(/<ul[^>]*>[\s\S]*?<\/ul>/gi, function(match) {
+                    return match.replace(/<li[^>]*>(.*?)<\/li>/gi, '• $1\n');
+                })
+                .replace(/<ol[^>]*>[\s\S]*?<\/ol>/gi, function(match) {
+                    let counter = 1;
+                    return match.replace(/<li[^>]*>(.*?)<\/li>/gi, function(li, content) {
+                        return `${counter++}. ${content}\n`;
+                    });
+                })
+                .replace(/<br\s*\/?>/gi, '\n')
+                .replace(/<div[^>]*>(.*?)<\/div>/gi, '$1\n')
+                .replace(/<p[^>]*>(.*?)<\/p>/gi, '$1\n')
+                .replace(/&nbsp;/gi, ' ')
+                .replace(/&amp;/gi, '&')
+                .replace(/&lt;/gi, '<')
+                .replace(/&gt;/gi, '>')
+                .replace(/&quot;/gi, '"')
+                .trim();
+                
+            hiddenTextarea.value = content;
+        }
+
+        // Rich text formatting for inline editor
+        function formatInlineText(action) {
+            const editor = document.getElementById('inline-content');
+            editor.focus();
+            
+            switch(action) {
+                case 'bold':
+                    document.execCommand('bold', false, null);
+                    break;
+                case 'italic':
+                    document.execCommand('italic', false, null);
+                    break;
+                case 'underline':
+                    document.execCommand('underline', false, null);
+                    break;
+                case 'h1':
+                    document.execCommand('formatBlock', false, 'h1');
+                    break;
+                case 'h2':
+                    document.execCommand('formatBlock', false, 'h2');
+                    break;
+                case 'h3':
+                    document.execCommand('formatBlock', false, 'h3');
+                    break;
+                case 'bulletList':
+                    document.execCommand('insertUnorderedList', false, null);
+                    break;
+                case 'numberList':
+                    document.execCommand('insertOrderedList', false, null);
+                    break;
+                case 'highlight':
+                    formatInlineHighlight();
+                    break;
+                case 'quote':
+                    formatInlineBlockquote();
+                    break;
+                case 'code':
+                    formatInlineCode();
+                    break;
+                case 'alignLeft':
+                    document.execCommand('justifyLeft', false, null);
+                    break;
+                case 'alignCenter':
+                    document.execCommand('justifyCenter', false, null);
+                    break;
+                case 'alignRight':
+                    document.execCommand('justifyRight', false, null);
+                    break;
+            }
+            
+            // Update the hidden textarea for form submission
+            updateInlineHiddenTextarea();
+        }
+
+        function formatInlineBlockquote() {
+            const selection = window.getSelection();
+            if (selection.rangeCount > 0) {
+                const range = selection.getRangeAt(0);
+                const blockquote = document.createElement('blockquote');
+                
+                try {
+                    range.surroundContents(blockquote);
+                } catch (e) {
+                    blockquote.appendChild(range.extractContents());
+                    range.insertNode(blockquote);
+                }
+            }
+        }
+
+        function formatInlineCode() {
+            const selection = window.getSelection();
+            if (selection.rangeCount > 0) {
+                const range = selection.getRangeAt(0);
+                const code = document.createElement('code');
+                
+                try {
+                    range.surroundContents(code);
+                } catch (e) {
+                    code.appendChild(range.extractContents());
+                    range.insertNode(code);
+                }
+            }
+        }
+
+        function formatInlineHighlight() {
+            const selection = window.getSelection();
+            if (selection.rangeCount > 0) {
+                const range = selection.getRangeAt(0);
+                const mark = document.createElement('mark');
+                mark.style.backgroundColor = '#fff3cd';
+                
+                try {
+                    range.surroundContents(mark);
+                } catch (e) {
+                    mark.appendChild(range.extractContents());
+                    range.insertNode(mark);
+                }
+            }
+        }
+
+        function updateInlineHiddenTextarea() {
+            const editor = document.getElementById('inline-content');
+            const hiddenTextarea = document.getElementById('inline-content-hidden');
+            
+            if (!editor || !hiddenTextarea) return;
+            
+            // Clone the editor content to avoid modifying the original
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = editor.innerHTML;
+            
+            // Handle completely empty content
+            const textContent = tempDiv.textContent || tempDiv.innerText || '';
+            if (!textContent.trim()) {
+                hiddenTextarea.value = '';
+                return;
+            }
+            
+            // Convert contenteditable HTML to clean text with markdown formatting
+            let content = processNode(tempDiv);
+            
+            // Clean up extra newlines and whitespace
+            content = content
+                .replace(/\n\s*\n\s*\n/g, '\n\n') // Remove triple+ newlines
+                .replace(/^\n+/, '') // Remove leading newlines
+                .replace(/\n+$/, '') // Remove trailing newlines
+                .trim();
+                
+            hiddenTextarea.value = content;
+        }
+
+        // Convert markdown text back to HTML for contenteditable display
+        function markdownToHtml(markdown) {
+            if (!markdown) return '';
+            
+            // Split into lines for better processing
+            const lines = markdown.split('\n');
+            let result = '';
+            let inList = false;
+            let listItems = [];
+            let listType = '';
+            
+            for (let i = 0; i < lines.length; i++) {
+                let line = lines[i];
+                
+                // Check for list items
+                const bulletMatch = line.match(/^• (.+)$/);
+                const numberMatch = line.match(/^\d+\. (.+)$/);
+                
+                if (bulletMatch || numberMatch) {
+                    const content = bulletMatch ? bulletMatch[1] : numberMatch[1];
+                    const currentListType = bulletMatch ? 'ul' : 'ol';
+                    
+                    if (!inList) {
+                        // Starting a new list
+                        inList = true;
+                        listType = currentListType;
+                        listItems = [];
+                    } else if (listType !== currentListType) {
+                        // List type changed, close previous and start new
+                        result += `<${listType}>${listItems.map(item => `<li>${processInlineFormatting(item)}</li>`).join('')}</${listType}>`;
+                        listItems = [];
+                        listType = currentListType;
+                    }
+                    
+                    listItems.push(content);
+                    continue;
+                } else if (inList) {
+                    // End of list, process accumulated items
+                    result += `<${listType}>${listItems.map(item => `<li>${processInlineFormatting(item)}</li>`).join('')}</${listType}>`;
+                    inList = false;
+                    listItems = [];
+                    listType = '';
+                }
+                
+                // Process non-list lines
+                if (line.trim() === '') {
+                    result += '<div><br></div>';
+                } else if (line.startsWith('### ')) {
+                    result += `<h3>${processInlineFormatting(line.substring(4))}</h3>`;
+                } else if (line.startsWith('## ')) {
+                    result += `<h2>${processInlineFormatting(line.substring(3))}</h2>`;
+                } else if (line.startsWith('# ')) {
+                    result += `<h1>${processInlineFormatting(line.substring(2))}</h1>`;
+                } else if (line.startsWith('> ')) {
+                    result += `<blockquote>${processInlineFormatting(line.substring(2))}</blockquote>`;
+                } else {
+                    result += `<div>${processInlineFormatting(line)}</div>`;
+                }
+            }
+            
+            // Handle any remaining list items
+            if (inList && listItems.length > 0) {
+                result += `<${listType}>${listItems.map(item => `<li>${processInlineFormatting(item)}</li>`).join('')}</${listType}>`;
+            }
+            
+            return result;
+        }
+
+        // Process inline formatting (bold, italic, highlights, etc.)
+        function processInlineFormatting(text) {
+            return text
+                // Process highlights first to avoid conflicts
+                .replace(/==(.*?)==/g, '<mark>$1</mark>')
+                // Process bold (must come before italic to handle ** correctly)
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                // Process italic
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                // Process underline
+                .replace(/__(.*?)__/g, '<u>$1</u>')
+                // Process inline code
+                .replace(/`(.*?)`/g, '<code>$1</code>');
+        }
+
+        // Add event listener for rich text editor
+        document.addEventListener('DOMContentLoaded', function() {
+            const contentEditor = document.getElementById('content');
+            if (contentEditor) {
+                // Update hidden textarea on input
+                contentEditor.addEventListener('input', updateHiddenTextarea);
+                
+                // Add keyboard shortcuts for formatting
+                contentEditor.addEventListener('keydown', function(e) {
+                    if (e.ctrlKey || e.metaKey) {
+                        switch(e.key.toLowerCase()) {
+                            case 'b':
+                                e.preventDefault();
+                                formatText('bold');
+                                break;
+                            case 'i':
+                                e.preventDefault();
+                                formatText('italic');
+                                break;
+                            case 'u':
+                                e.preventDefault();
+                                formatText('underline');
+                                break;
+                            case '1':
+                                e.preventDefault();
+                                formatText('h1');
+                                break;
+                            case '2':
+                                e.preventDefault();
+                                formatText('h2');
+                                break;
+                            case '3':
+                                e.preventDefault();
+                                formatText('h3');
+                                break;
+                        }
+                    }
+                });
+                
+                // Handle paste to maintain formatting
+                contentEditor.addEventListener('paste', function(e) {
+                    e.preventDefault();
+                    const text = (e.originalEvent || e).clipboardData.getData('text/plain');
+                    document.execCommand('insertText', false, text);
+                    updateHiddenTextarea();
+                });
+            }
+            
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(e) {
+                const sidebar = document.getElementById('sidebar');
+                const toggleButton = document.querySelector('.sidebar-toggle');
+                
+                if (window.innerWidth <= 768 && 
+                    sidebar.classList.contains('open') && 
+                    !sidebar.contains(e.target) && 
+                    !toggleButton.contains(e.target)) {
+                    toggleSidebar();
+                }
+            });
+        });
+    </script>
+    
+    <style>
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 280px;
+            }
+            
+            .sidebar-toggle.open {
+                left: 300px;
+            }
+            
+            .main-content.sidebar-open {
+                margin-left: 280px;
+            }
+            
+            .main-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                margin-left: 0;
+                margin-right: 0;
+                margin-top: -50px;
+            }
+            
+            .main-content {
+                padding-top: 70px;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .toolbar-group {
+                flex-wrap: wrap;
+            }
+            
+            .enhanced-textarea {
+                min-height: 300px;
+            }
+            
+            .content-item-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+            
+            .content-item-category {
+                align-self: flex-start;
+            }
+            
+            .content-item-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .content-actions {
+                align-self: flex-end;
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .sidebar-header h1 {
+                font-size: 1.4em;
+            }
+            
+            .main-header h1 {
+                font-size: 1.4em;
+            }
+            
+            .btn {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+            
+            .editor-toolbar {
+                padding: 8px 10px;
+            }
+            
+            .toolbar-btn {
+                padding: 6px 8px;
+                font-size: 12px;
+            }
+        }
+    </style>
 </body>
 </html>
